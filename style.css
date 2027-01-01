@@ -383,7 +383,7 @@ body.mode-dramatic .chapter-panel:not(.chapter-cover) {
 }
 
 /* ============================================================================
-   OPENING COVER SCREEN (100% CLEAN POSTER FIRST VIEW)
+   OPENING COVER SCREEN (100% UNCROPPED POSTER ON EVERY SCREEN RATIO)
    ============================================================================ */
 .chapter-cover {
   height: 100vh;
@@ -393,7 +393,7 @@ body.mode-dramatic .chapter-panel:not(.chapter-cover) {
   border-top: none !important;
   box-shadow: none !important;
   overflow: hidden;
-  background-color: #090b0d;
+  background-color: #111315;
 }
 
 .chapter-inner-cover {
@@ -416,20 +416,16 @@ body.mode-dramatic .chapter-panel:not(.chapter-cover) {
   position: relative;
 }
 
+/* Always contain so top text ("E-COMMERCE SPECIALIST"), full "PORTOFOLIO", & bottom "SCROLL TO EXPLORE" never crop */
 .cover-art {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
   object-position: center center;
   user-select: none;
   -webkit-user-drag: none;
-}
-
-/* Preserve full "PORTOFOLIO" width on tall/portrait & ultrawide screens via seamless bg-ambient.jpg blend */
-@media (max-aspect-ratio: 14/10), (min-aspect-ratio: 22/10) {
-  .cover-art {
-    object-fit: contain;
-  }
 }
 
 /* Transparent interactive hit zone over the bottom edge & "SCROLL TO EXPLORE ↓" label */
@@ -445,15 +441,21 @@ body.mode-dramatic .chapter-panel:not(.chapter-cover) {
   cursor: pointer;
 }
 
+/* Edge-matched backdrop so side margins blend seamlessly with hero-cover.jpg */
 .chapter-bg-cover {
+  background-color: #111315;
+  background-image:
+    linear-gradient(180deg, rgba(19, 21, 23, 0.88) 0%, rgba(16, 17, 19, 0.72) 55%, rgba(28, 12, 10, 0.9) 100%),
+    url('assets/bg-ambient.jpg');
+  background-size: 100% 100%, cover;
   background-position: center center;
 }
 
 .chapter-scrim-cover {
   background: radial-gradient(
-    ellipse 90% 80% at 50% 50%,
-    rgba(8, 10, 12, 0.14) 0%,
-    rgba(8, 10, 12, 0.42) 100%
+    ellipse 78% 72% at 50% 44%,
+    rgba(24, 48, 58, 0.14) 0%,
+    rgba(10, 11, 13, 0.34) 100%
   );
 }
 
