@@ -101,7 +101,23 @@ button {
 }
 
 /* ============================================================================
-   MINIMALIST FIXED NAVBAR (HIDDEN ON COVER, SLIDES IN SMOOTHLY ON SCROLL)
+   SHOW/HIDE COVER TOGGLE (body.no-cover)
+   ============================================================================ */
+body.no-cover #cover,
+body.no-cover .chapter-cover,
+body.no-cover .rail-item[data-target="cover"] {
+  display: none !important;
+}
+
+body.no-cover .chapter-hero {
+  border-top: none !important;
+  box-shadow: none !important;
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+/* ============================================================================
+   MINIMALIST FIXED NAVBAR (HIDDEN ON COVER WHEN ACTIVE, SLIDES IN ON SCROLL)
    ============================================================================ */
 .navbar {
   position: fixed;
@@ -119,7 +135,7 @@ button {
               opacity 0.36s ease;
 }
 
-body.is-on-cover .navbar {
+body.is-on-cover:not(.no-cover) .navbar {
   transform: translate3d(0, -100%, 0);
   opacity: 0;
   pointer-events: none;
@@ -266,7 +282,7 @@ body.is-on-cover .navbar {
 }
 
 /* ============================================================================
-   RIGHT-SIDE CHAPTER RAIL (HIDDEN ON COVER, GLIDES IN ON SCROLL)
+   RIGHT-SIDE CHAPTER RAIL (HIDDEN ON COVER WHEN ACTIVE, GLIDES IN ON SCROLL)
    ============================================================================ */
 .chapter-rail {
   position: fixed;
@@ -282,7 +298,7 @@ body.is-on-cover .navbar {
   transition: opacity 0.36s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body.is-on-cover .chapter-rail {
+body.is-on-cover:not(.no-cover) .chapter-rail {
   opacity: 0;
   transform: translate3d(18px, -50%, 0);
   pointer-events: none;
@@ -760,6 +776,11 @@ body.mode-dramatic .reveal-delay-3 { transition-delay: 220ms; }
 
 .scroll-cue:hover {
   color: var(--text);
+}
+
+.scroll-cue.is-hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .scroll-cue-line {
