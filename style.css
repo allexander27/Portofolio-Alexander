@@ -95,7 +95,7 @@ button {
   transform: translateZ(0);
 }
 
-/* Soft dark scrim for effortless text contrast across all sections */
+/* Soft dark scrim for effortless text contrast while keeping bg-ambient visible */
 .ambient-scrim {
   position: fixed;
   inset: 0;
@@ -103,9 +103,9 @@ button {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(8, 9, 10, 0.44) 0%,
-    rgba(8, 9, 10, 0.58) 52%,
-    rgba(8, 9, 10, 0.66) 100%
+    rgba(8, 9, 10, 0.24) 0%,
+    rgba(8, 9, 10, 0.38) 52%,
+    rgba(8, 9, 10, 0.48) 100%
   );
 }
 
