@@ -1,7 +1,7 @@
 /**
  * Portfolio Interaktif — Wolfhardus Alexander Rabu (E-Commerce Specialist)
- * Chapter-by-Chapter Stacked Reveal + Multi-Layer Parallax (Dramatis & Halus),
- * pengalih bahasa (ID | EN), menu Apps Script interaktif, dan lightbox zoom.
+ * Full-Screen Cover Pembuka + Chapter-by-Chapter Stacked Reveal + Multi-Layer Parallax
+ * (Dramatis & Halus), pengalih bahasa (ID | EN), menu Apps Script interaktif, dan lightbox zoom.
  *
  * // @author Alex & Gemini 4 Neon / Deeper Analysis, High
  */
@@ -14,9 +14,9 @@ const SITE_CONFIG = {
   linkedin: 'https://www.linkedin.com/in/wolfhardus-alexander-rabu/',
   assetsFolder: 'assets',
   cvFile: 'CV - Wolfhardus Alexander Rabu.pdf',
-  // Kosongkan ('') untuk mode Hero tipografi minimalis tanpa foto.
-  // Jika nanti ingin menampilkan foto profil, unggah foto ke folder assets/
-  // lalu isi nama filenya di sini, contoh: 'foto-profil.jpg'
+  // Nama file gambar poster pembuka di dalam folder assets/
+  coverImage: 'hero-cover.jpg',
+  // Kosongkan ('') untuk mode Hero Profil tipografi minimalis tanpa foto tambahan.
   heroPhoto: '',
   // Pilih intensitas efek scroll bawaan:
   // 'dramatic' = Transisi sinematik 3-lapis parallax, sudut tirai melengkung, ruang bernapas antar bab
@@ -31,12 +31,16 @@ const SITE_CONFIG = {
 const TRANSLATIONS = {
   id: {
     nav_role: 'E-Commerce Specialist',
+    nav_profile: 'Profil',
     nav_cases: 'Studi Kasus',
     nav_workflow: 'Alur Kerja',
     nav_skills: 'Keahlian',
     nav_contact: 'Kontak',
     nav_cv: 'Unduh CV',
 
+    cover_explore_sr: 'Lanjut ke Profil & Studi Kasus',
+
+    rail_cover: 'Cover',
     rail_0: '00 · Profil',
     rail_1: '01 · Audit Stok',
     rail_2: '02 · Campaign & Ongkir',
@@ -128,12 +132,16 @@ const TRANSLATIONS = {
   },
   en: {
     nav_role: 'E-Commerce Specialist',
+    nav_profile: 'Profile',
     nav_cases: 'Case Studies',
     nav_workflow: 'Workflow',
     nav_skills: 'Skills',
     nav_contact: 'Contact',
     nav_cv: 'Download CV',
 
+    cover_explore_sr: 'Continue to Profile & Case Studies',
+
+    rail_cover: 'Cover',
     rail_0: '00 · Profile',
     rail_1: '01 · Stock Audit',
     rail_2: '02 · Campaign & Shipping',
@@ -641,13 +649,18 @@ function escapeHtml(str) {
 }
 
 /* ============================================================================
-   6. KONFIGURASI KONTAK, CV & FOTO HERO DINAMIS
+   6. KONFIGURASI KONTAK, CV, COVER & FOTO HERO DINAMIS
    ============================================================================ */
 function applySiteConfig() {
   const cvUrl = assetPath(SITE_CONFIG.cvFile);
   document.querySelectorAll('.js-cv-link').forEach(el => {
     el.setAttribute('href', cvUrl);
   });
+
+  const coverImg = document.querySelector('.cover-art');
+  if (coverImg && SITE_CONFIG.coverImage) {
+    coverImg.src = assetPath(SITE_CONFIG.coverImage);
+  }
 
   document.querySelectorAll('.js-email-link').forEach(el => {
     el.setAttribute('href', `mailto:${SITE_CONFIG.email}`);
@@ -853,13 +866,13 @@ function renderAllCaseStudies(forceVisible = false) {
 }
 
 /* ============================================================================
-   8. MESIN CHAPTER STACKED REVEAL + 3-LAYER PARALLAX (60FPS)
+   8. MESIN COVER + CHAPTER STACKED REVEAL + 3-LAYER PARALLAX (60FPS)
    ============================================================================ */
 const chapterPanels = Array.from(document.querySelectorAll('.chapter-panel'));
 const railItems = Array.from(document.querySelectorAll('.rail-item'));
 const navGroupLinks = Array.from(document.querySelectorAll('.nav-links a[data-nav-group]'));
 const scrollProgressBar = document.getElementById('scrollProgressBar');
-const scrollCue = document.getElementById('scrollCue');
+const heroAnchorEl = document.getElementById('hero');
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let scrollTicking = false;
@@ -887,16 +900,10 @@ function resetPanelEffects(panel) {
   });
 }
 
-/**
- * Smart Sticky Offset:
- * - Tinggi bab <= tinggi layar: menempel di top: 0px.
- * - Tinggi bab > tinggi layar (misal Studi Kasus dengan tabel besar):
- *   menempel di (vh - panelHeight) sehingga pengguna bisa membaca sampai
- *   ujung bawah tabel sebelum bab berikutnya naik menimpa.
- */
 function updateStickyOffsets() {
   if (!isStackedModeActive()) {
     chapterPanels.forEach(resetPanelEffects);
+    updateScrollEffects();
     return;
   }
 
@@ -919,14 +926,15 @@ function scheduleStickyRecalc() {
 
 /**
  * Mesin Efek Scroll 60fps:
+ * - Navbar & Chapter Rail tersembunyi bersih saat di Cover, meluncur muncul saat mulai menuju Profil (#hero).
  * - Preset 'dramatic':
  *     1) 3-layer parallax (bg ±95px, mid +34px->0, front +66px->0 saat tirai naik)
- *     2) Bab yang mulai tertutup mundur jauh (scale 0.90), veil 0.78, depth blur 3px
+ *     2) Bab yang mulai tertutup (termasuk Cover) mundur (scale 0.90), veil 0.78, depth blur 3px
  *     3) Sudut atas bab baru melengkung 28px lalu melurus mulus ke 0px saat terkunci
  * - Preset 'subtle' (?mode=halus):
  *     1) Parallax ringan pada bg (±28px)
  *     2) Bab tertinggal mundur tipis (scale 0.968), veil 0.44, tanpa blur
- * - Di kedua mode, ketika bab aktif & diam dibaca, transform & filter = '' (100% tajam).
+ * - Ketika bab aktif & diam dibaca, transform & filter = '' (100% tajam).
  */
 function updateScrollEffects() {
   scrollTicking = false;
@@ -935,13 +943,14 @@ function updateScrollEffects() {
   const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
   const preset = MOTION_PRESETS[ACTIVE_MOTION_MODE] || MOTION_PRESETS.dramatic;
 
+  // Hide navbar & chapter rail cleanly while viewing the opening cover screen
+  const heroTriggerY = heroAnchorEl ? Math.max(120, heroAnchorEl.offsetTop - vh * 0.42) : vh * 0.55;
+  const onCover = scrollY < heroTriggerY;
+  document.body.classList.toggle('is-on-cover', onCover);
+
   if (scrollProgressBar) {
     const pct = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100));
     scrollProgressBar.style.width = `${pct.toFixed(2)}%`;
-  }
-
-  if (scrollCue) {
-    scrollCue.classList.toggle('is-hidden', scrollY > 70);
   }
 
   // Active chapter indicator from non-sticky anchors
@@ -987,14 +996,14 @@ function updateScrollEffects() {
       }
     }
 
-    // 2. Receding depth effect on current chapter as next chapter slides over
+    // 2. Receding depth effect on current chapter (including Cover) as next chapter slides over
     if (nextPanel && inner && veil) {
       const nextTop = nextPanel.getBoundingClientRect().top;
       if (nextTop < vh) {
         const progress = Math.min(1, Math.max(0, (vh - nextTop) / vh));
         const eased = progress * progress * (3 - 2 * progress); // smoothstep
         const scale = 1 - eased * preset.recedeScale;
-        const shiftY = -eased * preset.recedeShiftY;
+        const shiftY = idx === 0 ? -eased * (preset.recedeShiftY * 0.5) : -eased * preset.recedeShiftY;
         inner.style.transform = `translate3d(0, ${shiftY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
         veil.style.opacity = (eased * preset.veilMax).toFixed(3);
 
@@ -1012,7 +1021,7 @@ function updateScrollEffects() {
 
     // 3. Multi-layer parallax (bg slow, mid medium, front fast — all settle to 0 when pinned)
     if (rect.bottom > 0 && rect.top < vh) {
-      const ratio = rect.top / vh; // 1 = entering at bottom, 0 = pinned at top, <0 = scrolling tall content
+      const ratio = rect.top / vh;
       const clamped = Math.max(-1, Math.min(1, ratio));
 
       if (bg) {
@@ -1021,7 +1030,6 @@ function updateScrollEffects() {
       }
 
       if (preset.midParallax > 0 || preset.frontParallax > 0) {
-        // Incoming parallax only while panel top is above 0 (entering); settles to crisp 0 once pinned
         const enterProgress = rect.top > 1 ? Math.min(1, rect.top / vh) : 0;
         const layers = panel.querySelectorAll('.parallax-layer');
         layers.forEach(layer => {
@@ -1046,10 +1054,6 @@ function requestScrollUpdate() {
   }
 }
 
-/**
- * Smooth jump to any chapter using its non-sticky anchor marker
- * (reliable both downward and upward past sticky panels & runways).
- */
 function scrollToChapter(targetId) {
   const anchorEl = document.getElementById(targetId);
   if (!anchorEl) return;
@@ -1430,12 +1434,12 @@ document.addEventListener('keydown', e => {
   else if (e.key === '0') applyLightboxZoom(1);
 });
 
-// Scroll & resize bindings for Chapter Stacked Reveal & Multi-Layer Parallax
+// Scroll & resize bindings for Cover + Chapter Stacked Reveal & Multi-Layer Parallax
 window.addEventListener('scroll', requestScrollUpdate, { passive: true });
 window.addEventListener('resize', scheduleStickyRecalc, { passive: true });
 window.addEventListener('load', updateStickyOffsets);
 
-// Init (setupRevealObserver first so dynamically mounted case studies register smoothly)
+// Init
 applySiteConfig();
 setupRevealObserver();
 applyLanguage(currentLang);
