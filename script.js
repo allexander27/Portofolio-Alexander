@@ -1,7 +1,7 @@
 /**
  * Portfolio Interaktif — Wolfhardus Alexander Rabu
- * Pengaturan kontak, CV, foto Hero, pengalih bahasa (ID | EN),
- * galeri studi kasus, menu Apps Script interaktif, dan lightbox zoom.
+ * Pengaturan kontak, CV, foto Hero dinamis, pengalih bahasa (ID | EN),
+ * galeri studi kasus, menu Apps Script interaktif, dan lightbox zoom + double-click.
  *
  * // @author Alex & Gemini 4 Neon / Deeper Analysis, High
  */
@@ -108,7 +108,7 @@ const TRANSLATIONS = {
     footer_disclaimer:
       'Catatan Privasi: Seluruh nama toko, kode cabang, nama produk, nomor pesanan, nominal omset, dan identitas pelanggan pada tangkapan layar merupakan data simulasi (dummy) yang disanitasi demi menjaga kerahasiaan data perusahaan.',
     lb_reset: 'Pas Layar',
-    lb_hint: 'Gunakan + / − untuk zoom, geser gambar saat diperbesar, atau tekan Esc untuk menutup.',
+    lb_hint: 'Klik ganda gambar atau gunakan + / − untuk zoom, geser saat diperbesar, atau tekan Esc untuk menutup.',
     toast_menu_title: 'Simulasi Otomasi 1-Klik',
     toast_menu_prefix: 'Menjalankan perintah',
     toast_menu_suffix: 'Di sistem produksi, aksi ini memproses sinkronisasi & pembaruan tab secara otomatis.',
@@ -199,7 +199,7 @@ const TRANSLATIONS = {
     footer_disclaimer:
       'Privacy Notice: All store names, branch codes, product names, order IDs, revenue numbers, and customer details shown in screenshots are anonymized simulation (dummy) data created to protect company confidentiality.',
     lb_reset: 'Fit Screen',
-    lb_hint: 'Use + / − to zoom, drag to pan while zoomed, or press Esc to close.',
+    lb_hint: 'Double-click image or use + / − to zoom, drag to pan while zoomed, or press Esc to close.',
     toast_menu_title: '1-Click Automation Preview',
     toast_menu_prefix: 'Triggered command',
     toast_menu_suffix: 'In production, this action automatically executes cross-sheet synchronization and dashboard updates.',
@@ -561,7 +561,7 @@ function t(key) {
 }
 
 /* ============================================================================
-   6. RENDER KONFIGURASI KONTAK, CV & FOTO HERO OPSIONAL
+   6. RENDER KONFIGURASI KONTAK, CV & FOTO HERO DINAMIS
    ============================================================================ */
 function applySiteConfig() {
   const cvUrl = assetPath(SITE_CONFIG.cvFile);
@@ -582,14 +582,22 @@ function applySiteConfig() {
 
   const heroLayout = document.getElementById('heroLayout');
   const heroPhotoWrap = document.getElementById('heroPhotoWrap');
-  const heroPhotoImg = document.getElementById('heroPhotoImg');
-  if (SITE_CONFIG.heroPhoto && SITE_CONFIG.heroPhoto.trim() !== '') {
-    heroPhotoImg.src = assetPath(SITE_CONFIG.heroPhoto.trim());
-    heroPhotoWrap.classList.remove('hidden');
-    heroLayout.classList.add('has-photo');
-  } else {
-    heroPhotoWrap.classList.add('hidden');
-    heroLayout.classList.remove('has-photo');
+  const heroPhotoCard = document.getElementById('heroPhotoCard');
+  if (heroLayout && heroPhotoWrap && heroPhotoCard) {
+    if (SITE_CONFIG.heroPhoto && SITE_CONFIG.heroPhoto.trim() !== '') {
+      heroPhotoCard.innerHTML = '';
+      const img = document.createElement('img');
+      img.id = 'heroPhotoImg';
+      img.src = assetPath(SITE_CONFIG.heroPhoto.trim());
+      img.alt = 'Wolfhardus Alexander Rabu';
+      heroPhotoCard.appendChild(img);
+      heroPhotoWrap.classList.remove('hidden');
+      heroLayout.classList.add('has-photo');
+    } else {
+      heroPhotoCard.innerHTML = '';
+      heroPhotoWrap.classList.add('hidden');
+      heroLayout.classList.remove('has-photo');
+    }
   }
 
   const yearEl = document.getElementById('footerYear');
@@ -772,15 +780,26 @@ function applyLanguage(lang) {
 }
 
 /* ============================================================================
-   9. LIGHTBOX FULLSCREEN + ZOOM & PAN
+   9. LIGHTBOX FULLSCREEN + ZOOM, DOUBLE-CLICK & PAN
    ============================================================================ */
 const lbEl = document.getElementById('lightbox');
 const lbStage = document.getElementById('lbStage');
-const lbImage = document.getElementById('lbImage');
+const lbCanvas = document.getElementById('lbCanvas');
 const lbCaseBadge = document.getElementById('lbCaseBadge');
 const lbTitle = document.getElementById('lbTitle');
 const lbCaption = document.getElementById('lbCaption');
 const lbZoomLevel = document.getElementById('lbZoomLevel');
+
+function getOrCreateLightboxImage() {
+  let img = document.getElementById('lbImage');
+  if (!img) {
+    img = document.createElement('img');
+    img.id = 'lbImage';
+    img.draggable = false;
+    lbCanvas.appendChild(img);
+  }
+  return img;
+}
 
 function openLightbox(caseId, slideIdx) {
   lbState.open = true;
@@ -797,6 +816,7 @@ function closeLightbox() {
   lbState.open = false;
   lbEl.classList.remove('open');
   lbEl.setAttribute('aria-hidden', 'true');
+  lbCanvas.innerHTML = '';
   document.body.style.overflow = '';
 }
 
@@ -810,23 +830,27 @@ function updateLightboxContent() {
   lbCaseBadge.textContent = `${cs.number} • ${lbState.slideIdx + 1}/${cs.slides.length}`;
   lbTitle.textContent = title;
   lbCaption.textContent = caption;
-  lbImage.src = assetPath(slide.file);
-  lbImage.alt = title;
+
+  const img = getOrCreateLightboxImage();
+  img.src = assetPath(slide.file);
+  img.alt = title;
   applyLightboxZoom(1);
 }
 
 function applyLightboxZoom(newZoom) {
+  const img = document.getElementById('lbImage');
   const clamped = Math.min(3.0, Math.max(1, Math.round(newZoom * 100) / 100));
   lbState.zoom = clamped;
   lbZoomLevel.textContent = `${Math.round(clamped * 100)}%`;
 
+  if (!img) return;
   if (clamped > 1) {
     lbStage.classList.add('is-zoomed');
-    const baseWidth = Math.max(lbImage.naturalWidth || 1366, lbStage.clientWidth - 80);
-    lbImage.style.width = `${Math.round(baseWidth * (clamped / 1.4))}px`;
+    const baseWidth = Math.max(img.naturalWidth || 1366, lbStage.clientWidth - 80);
+    img.style.width = `${Math.round(baseWidth * (clamped / 1.4))}px`;
   } else {
     lbStage.classList.remove('is-zoomed');
-    lbImage.style.width = '';
+    img.style.width = '';
     lbStage.scrollTo({ left: 0, top: 0 });
   }
 }
@@ -915,7 +939,7 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // Submenu toggle (especially useful on mobile/touch)
+  // Submenu toggle (mobile & touch friendly)
   const subToggle = e.target.closest('.js-submenu-toggle');
   if (subToggle) {
     e.stopPropagation();
@@ -969,12 +993,10 @@ if (mobileMenuBtn && navLinks) {
   });
 }
 
-// Copy Email button
+// Copy Email button (cleanly separated from mailto link)
 const copyEmailBtn = document.getElementById('copyEmailBtn');
 if (copyEmailBtn) {
-  copyEmailBtn.addEventListener('click', async e => {
-    e.preventDefault();
-    e.stopPropagation();
+  copyEmailBtn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(SITE_CONFIG.email);
       copyEmailBtn.textContent = t('contact_copied');
@@ -995,6 +1017,13 @@ document.getElementById('lbZoomOut').addEventListener('click', () => applyLightb
 document.getElementById('lbZoomReset').addEventListener('click', () => applyLightboxZoom(1));
 document.getElementById('lbPrev').addEventListener('click', () => stepLightbox(-1));
 document.getElementById('lbNext').addEventListener('click', () => stepLightbox(1));
+
+// Double-click image in lightbox to toggle Fit Screen (100%) <-> Zoom (180%)
+lbCanvas.addEventListener('dblclick', e => {
+  if (e.target && e.target.id === 'lbImage') {
+    applyLightboxZoom(lbState.zoom > 1 ? 1 : 1.8);
+  }
+});
 
 // Click backdrop to close lightbox (only when not zoomed/dragging)
 lbStage.addEventListener('click', e => {
