@@ -1,6 +1,6 @@
 /**
  * Portfolio Interaktif — Wolfhardus Alexander Rabu (E-Commerce Specialist)
- * Full-Screen Cover Pembuka + Chapter-by-Chapter Stacked Reveal + Multi-Layer Parallax
+ * Sakelar Cover Pembuka (showCover) + Chapter-by-Chapter Stacked Reveal + Multi-Layer Parallax
  * (Dramatis & Halus), pengalih bahasa (ID | EN), menu Apps Script interaktif, dan lightbox zoom.
  *
  * // @author Alex & Gemini 4 Neon / Deeper Analysis, High
@@ -14,6 +14,11 @@ const SITE_CONFIG = {
   linkedin: 'https://www.linkedin.com/in/wolfhardus-alexander-rabu/',
   assetsFolder: 'assets',
   cvFile: 'CV - Wolfhardus Alexander Rabu.pdf',
+  // Sakelar Cover Poster Pembuka:
+  // false = langsung masuk ke Bab 00 · Profil (Navbar & Chapter Rail langsung tampil)
+  // true  = tampilkan poster pembuka (assets/hero-cover.jpg) penuh satu layar di awal
+  // Tip: bisa tetap diuji atau dikirim lewat URL ?cover=on atau ?cover=off tanpa ubah kode!
+  showCover: false,
   // Nama file gambar poster pembuka di dalam folder assets/
   coverImage: 'hero-cover.jpg',
   // Kosongkan ('') untuk mode Hero Profil tipografi minimalis tanpa foto tambahan.
@@ -570,7 +575,7 @@ const CASE_STUDIES = [
 ];
 
 /* ============================================================================
-   5. STATE, DETEKSI MODE (DRAMATIS vs HALUS) & HELPERS
+   5. STATE, DETEKSI COVER & MODE (DRAMATIS vs HALUS), HELPERS
    ============================================================================ */
 let currentLang = localStorage.getItem('portfolio_lang') || 'id';
 if (!TRANSLATIONS[currentLang]) currentLang = 'id';
@@ -585,9 +590,23 @@ function resolveMotionMode() {
   return SITE_CONFIG.motionMode === 'subtle' ? 'subtle' : 'dramatic';
 }
 
+function resolveShowCover() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const paramCover = (params.get('cover') || '').toLowerCase();
+    if (paramCover === 'on' || paramCover === 'true' || paramCover === '1') return true;
+    if (paramCover === 'off' || paramCover === 'false' || paramCover === '0') return false;
+  } catch (_) {}
+  return Boolean(SITE_CONFIG.showCover);
+}
+
 const ACTIVE_MOTION_MODE = resolveMotionMode();
+const SHOW_COVER = resolveShowCover();
+
 document.body.classList.toggle('mode-dramatic', ACTIVE_MOTION_MODE === 'dramatic');
 document.body.classList.toggle('mode-subtle', ACTIVE_MOTION_MODE === 'subtle');
+document.body.classList.toggle('no-cover', !SHOW_COVER);
+document.body.classList.toggle('is-on-cover', SHOW_COVER);
 
 const MOTION_PRESETS = {
   subtle: {
@@ -657,9 +676,17 @@ function applySiteConfig() {
     el.setAttribute('href', cvUrl);
   });
 
+  // Top-jump links (Brand logo & Back to top) point to #cover when cover is ON, or #hero when OFF
+  const topTarget = SHOW_COVER ? 'cover' : 'hero';
+  document.querySelectorAll('.js-top-link').forEach(el => {
+    el.setAttribute('href', `#${topTarget}`);
+    el.dataset.target = topTarget;
+  });
+
   const coverImg = document.querySelector('.cover-art');
   if (coverImg && SITE_CONFIG.coverImage) {
     coverImg.src = assetPath(SITE_CONFIG.coverImage);
+    coverImg.loading = SHOW_COVER ? 'eager' : 'lazy';
   }
 
   document.querySelectorAll('.js-email-link').forEach(el => {
@@ -868,10 +895,19 @@ function renderAllCaseStudies(forceVisible = false) {
 /* ============================================================================
    8. MESIN COVER + CHAPTER STACKED REVEAL + 3-LAYER PARALLAX (60FPS)
    ============================================================================ */
-const chapterPanels = Array.from(document.querySelectorAll('.chapter-panel'));
-const railItems = Array.from(document.querySelectorAll('.rail-item'));
+const allChapterPanels = Array.from(document.querySelectorAll('.chapter-panel'));
+const chapterPanels = SHOW_COVER
+  ? allChapterPanels
+  : allChapterPanels.filter(p => p.dataset.anchor !== 'cover');
+
+const allRailItems = Array.from(document.querySelectorAll('.rail-item'));
+const railItems = SHOW_COVER
+  ? allRailItems
+  : allRailItems.filter(item => item.dataset.target !== 'cover');
+
 const navGroupLinks = Array.from(document.querySelectorAll('.nav-links a[data-nav-group]'));
 const scrollProgressBar = document.getElementById('scrollProgressBar');
+const scrollCue = document.getElementById('scrollCue');
 const heroAnchorEl = document.getElementById('hero');
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -926,10 +962,12 @@ function scheduleStickyRecalc() {
 
 /**
  * Mesin Efek Scroll 60fps:
- * - Navbar & Chapter Rail tersembunyi bersih saat di Cover, meluncur muncul saat mulai menuju Profil (#hero).
+ * - Jika SHOW_COVER = true: Navbar & Chapter Rail tersembunyi bersih saat di Cover,
+ *   lalu meluncur muncul saat mulai menuju Profil (#hero).
+ * - Jika SHOW_COVER = false: Navbar & Chapter Rail langsung aktif sejak awal di #hero.
  * - Preset 'dramatic':
  *     1) 3-layer parallax (bg ±95px, mid +34px->0, front +66px->0 saat tirai naik)
- *     2) Bab yang mulai tertutup (termasuk Cover) mundur (scale 0.90), veil 0.78, depth blur 3px
+ *     2) Bab yang mulai tertutup mundur (scale 0.90), veil 0.78, depth blur 3px
  *     3) Sudut atas bab baru melengkung 28px lalu melurus mulus ke 0px saat terkunci
  * - Preset 'subtle' (?mode=halus):
  *     1) Parallax ringan pada bg (±28px)
@@ -943,17 +981,24 @@ function updateScrollEffects() {
   const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
   const preset = MOTION_PRESETS[ACTIVE_MOTION_MODE] || MOTION_PRESETS.dramatic;
 
-  // Hide navbar & chapter rail cleanly while viewing the opening cover screen
-  const heroTriggerY = heroAnchorEl ? Math.max(120, heroAnchorEl.offsetTop - vh * 0.42) : vh * 0.55;
-  const onCover = scrollY < heroTriggerY;
-  document.body.classList.toggle('is-on-cover', onCover);
+  if (SHOW_COVER) {
+    const heroTriggerY = heroAnchorEl ? Math.max(120, heroAnchorEl.offsetTop - vh * 0.42) : vh * 0.55;
+    document.body.classList.toggle('is-on-cover', scrollY < heroTriggerY);
+  } else {
+    document.body.classList.remove('is-on-cover');
+  }
+
+  if (scrollCue) {
+    const heroTop = heroAnchorEl ? heroAnchorEl.offsetTop : 0;
+    scrollCue.classList.toggle('is-hidden', scrollY > heroTop + 90);
+  }
 
   if (scrollProgressBar) {
     const pct = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100));
     scrollProgressBar.style.width = `${pct.toFixed(2)}%`;
   }
 
-  // Active chapter indicator from non-sticky anchors
+  // Active chapter indicator from visible non-sticky anchors
   let activeIdx = 0;
   const probeY = scrollY + vh * 0.35;
   chapterPanels.forEach((panel, idx) => {
@@ -983,7 +1028,7 @@ function updateScrollEffects() {
     const nextPanel = chapterPanels[idx + 1];
     const rect = panel.getBoundingClientRect();
 
-    // 1. Dynamic curved curtain corners on incoming chapters (dramatic mode)
+    // 1. Dynamic curved curtain corners on incoming chapters (dramatic mode, never on first visible chapter)
     if (idx > 0 && preset.curtainRadiusMax > 0) {
       if (rect.top > 2 && rect.top < vh) {
         const enterRatio = Math.min(1, Math.max(0, rect.top / vh));
@@ -996,14 +1041,15 @@ function updateScrollEffects() {
       }
     }
 
-    // 2. Receding depth effect on current chapter (including Cover) as next chapter slides over
+    // 2. Receding depth effect on current chapter as next chapter slides over
     if (nextPanel && inner && veil) {
       const nextTop = nextPanel.getBoundingClientRect().top;
       if (nextTop < vh) {
         const progress = Math.min(1, Math.max(0, (vh - nextTop) / vh));
         const eased = progress * progress * (3 - 2 * progress); // smoothstep
         const scale = 1 - eased * preset.recedeScale;
-        const shiftY = idx === 0 ? -eased * (preset.recedeShiftY * 0.5) : -eased * preset.recedeShiftY;
+        const isCoverPanel = panel.dataset.anchor === 'cover';
+        const shiftY = isCoverPanel ? -eased * (preset.recedeShiftY * 0.5) : -eased * preset.recedeShiftY;
         inner.style.transform = `translate3d(0, ${shiftY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
         veil.style.opacity = (eased * preset.veilMax).toFixed(3);
 
@@ -1055,7 +1101,8 @@ function requestScrollUpdate() {
 }
 
 function scrollToChapter(targetId) {
-  const anchorEl = document.getElementById(targetId);
+  const safeId = !SHOW_COVER && targetId === 'cover' ? 'hero' : targetId;
+  const anchorEl = document.getElementById(safeId);
   if (!anchorEl) return;
   const targetY = Math.max(0, anchorEl.offsetTop);
   window.scrollTo({
