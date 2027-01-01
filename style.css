@@ -15,7 +15,7 @@
   --text-muted: #b0aaa0;
   --text-dim: #79746c;
 
-  /* Harmonized with bg-ambient.jpg (warm copper bottom + muted slate-teal top) */
+  /* Harmonized with hero-cover.jpg & bg-ambient.jpg (warm copper bottom + muted slate-teal top) */
   --accent: #d4845a;
   --accent-hover: #e1966f;
   --accent-soft: rgba(212, 132, 90, 0.14);
@@ -80,6 +80,18 @@ button {
   display: none !important;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .container {
   width: 100%;
   max-width: 1120px;
@@ -89,7 +101,7 @@ button {
 }
 
 /* ============================================================================
-   MINIMALIST FIXED NAVBAR + READING PROGRESS HAIRLINE
+   MINIMALIST FIXED NAVBAR (HIDDEN ON COVER, SLIDES IN SMOOTHLY ON SCROLL)
    ============================================================================ */
 .navbar {
   position: fixed;
@@ -97,10 +109,20 @@ button {
   left: 0;
   right: 0;
   z-index: 100;
-  background: rgba(11, 12, 13, 0.78);
+  background: rgba(11, 12, 13, 0.8);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.36s ease;
+}
+
+body.is-on-cover .navbar {
+  transform: translate3d(0, -100%, 0);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .nav-inner {
@@ -170,7 +192,7 @@ button {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 26px;
 }
 
 .nav-links a {
@@ -244,18 +266,26 @@ button {
 }
 
 /* ============================================================================
-   RIGHT-SIDE CHAPTER RAIL (DESKTOP QUICK-JUMP)
+   RIGHT-SIDE CHAPTER RAIL (HIDDEN ON COVER, GLIDES IN ON SCROLL)
    ============================================================================ */
 .chapter-rail {
   position: fixed;
   right: 22px;
   top: 50%;
-  transform: translateY(-50%);
+  transform: translate3d(0, -50%, 0);
   z-index: 90;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
+  opacity: 1;
+  transition: opacity 0.36s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.is-on-cover .chapter-rail {
+  opacity: 0;
+  transform: translate3d(18px, -50%, 0);
+  pointer-events: none;
 }
 
 .rail-item {
@@ -345,16 +375,86 @@ body.mode-dramatic .chapter-panel:not(:last-of-type) {
   margin-bottom: 22vh;
 }
 
-body.mode-dramatic .chapter-panel:not(.chapter-hero) {
+body.mode-dramatic .chapter-panel:not(.chapter-cover) {
   border-top: 1px solid rgba(212, 132, 90, 0.28);
   box-shadow:
     0 -36px 96px rgba(0, 0, 0, 0.92),
     0 -1px 0 rgba(243, 239, 232, 0.14);
 }
 
-.chapter-hero {
-  border-top: none;
-  box-shadow: none;
+/* ============================================================================
+   OPENING COVER SCREEN (100% CLEAN POSTER FIRST VIEW)
+   ============================================================================ */
+.chapter-cover {
+  height: 100vh;
+  height: 100svh;
+  min-height: 100vh;
+  min-height: 100svh;
+  border-top: none !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  background-color: #090b0d;
+}
+
+.chapter-inner-cover {
+  padding: 0 !important;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transform-origin: center center;
+}
+
+.cover-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.cover-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Preserve full "PORTOFOLIO" width on tall/portrait & ultrawide screens via seamless bg-ambient.jpg blend */
+@media (max-aspect-ratio: 14/10), (min-aspect-ratio: 22/10) {
+  .cover-art {
+    object-fit: contain;
+  }
+}
+
+/* Transparent interactive hit zone over the bottom edge & "SCROLL TO EXPLORE ↓" label */
+.cover-explore-zone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14vh;
+  min-height: 76px;
+  max-height: 130px;
+  z-index: 4;
+  cursor: pointer;
+}
+
+.chapter-bg-cover {
+  background-position: center center;
+}
+
+.chapter-scrim-cover {
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 50%,
+    rgba(8, 10, 12, 0.14) 0%,
+    rgba(8, 10, 12, 0.42) 100%
+  );
 }
 
 /* Per-chapter opaque ambient backdrop layer (inherits dynamic curtain corner radius) */
@@ -527,7 +627,7 @@ body.mode-dramatic .reveal-delay-3 { transition-delay: 220ms; }
 }
 
 /* ============================================================================
-   CHAPTER 00: HERO
+   CHAPTER 00: HERO / PROFIL
    ============================================================================ */
 .hero-stage {
   display: flex;
@@ -658,11 +758,6 @@ body.mode-dramatic .reveal-delay-3 { transition-delay: 220ms; }
 
 .scroll-cue:hover {
   color: var(--text);
-}
-
-.scroll-cue.is-hidden {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .scroll-cue-line {
@@ -1751,7 +1846,7 @@ body.mode-dramatic .reveal-delay-3 { transition-delay: 220ms; }
   .hero-photo-card { max-width: 280px; }
 }
 
-/* On mobile/tablet (<= 900px), simplify sticky stacking & runway so tall sheets scroll naturally */
+/* On mobile/tablet (<= 900px), keep cover full-screen cleanly & simplify sticky stacking on content chapters */
 @media (max-width: 900px) {
   .chapter-panel,
   body.mode-dramatic .chapter-panel:not(:last-of-type) {
@@ -1762,10 +1857,21 @@ body.mode-dramatic .reveal-delay-3 { transition-delay: 220ms; }
     border-radius: 0 !important;
     box-shadow: none !important;
   }
+  .chapter-cover {
+    height: 100svh;
+    min-height: 100svh;
+  }
+  .cover-art {
+    object-fit: contain;
+    padding: 0 8px;
+  }
   .chapter-inner {
     padding: calc(var(--nav-h) + 44px) 0 56px;
     transform: none !important;
     filter: none !important;
+  }
+  .chapter-inner-cover {
+    padding: 0 !important;
   }
   .parallax-layer,
   .chapter-bg {
