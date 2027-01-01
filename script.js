@@ -21,84 +21,80 @@ const SITE_CONFIG = {
 };
 
 /* ============================================================================
-   2. KAMUS BAHASA (ID & EN)
+   2. KAMUS BAHASA (ID & EN) — Gaya Praktisi Lugas (Non-Template)
    ============================================================================ */
 const TRANSLATIONS = {
   id: {
     nav_role: 'E-Commerce Specialist',
     nav_cases: 'Studi Kasus',
-    nav_workflow: 'Otomasi Alur',
+    nav_workflow: 'Alur Kerja',
     nav_skills: 'Keahlian',
     nav_contact: 'Kontak',
     nav_cv: 'Unduh CV',
 
-    hero_badge: 'E-Commerce Specialist',
-    hero_title_1: 'Membangun Sistem Otomasi untuk',
-    hero_title_2: 'Skala Pengelolaan Multi-Cabang & Marketplace.',
+    hero_kicker: 'E-COMMERCE SPECIALIST — YOGYAKARTA, ID',
+    hero_title:
+      'Mengelola 15 toko di 9 cabang dengan sistem kerja buatan sendiri di Google Sheets & Apps Script.',
     hero_subtitle:
-      'Saya Wolfhardus Alexander Rabu. Selama 4+ tahun berkarier sebagai E-Commerce Specialist lintas 9 cabang dan 15 toko marketplace, saya merancang sistem audit stok, kontrol harga campaign & margin voucher, serta dashboard actionable insight berbasis Google Apps Script untuk memangkas kerja manual dan mencegah kebocoran margin.',
-    hero_cta_cases: 'Jelajahi Studi Kasus',
+      'Saya Wolfhardus Alexander Rabu. Selama 4+ tahun menangani Shopee, TikTok Shop, dan Blibli, saya membangun alat bantu internal agar stok gudang tidak selisih dengan etalase, margin promo dan voucher tetap terjaga, dan tim CS punya daftar follow-up pelanggan yang jelas setiap pagi.',
+    hero_cta_cases: 'Lihat 3 Sistem Utama',
     hero_cta_cv: 'Unduh CV (PDF)',
-    hero_cta_contact: 'Hubungi Saya',
+    hero_cta_contact: 'Kontak',
 
     metric_1_unit: 'Tahun',
-    metric_1_label: 'Pengalaman E-Commerce Specialist & Marketing',
+    metric_1_label: 'Pengalaman sebagai E-Commerce Specialist',
     metric_2_unit: 'Cabang',
-    metric_2_label: 'Koordinasi Stok, Harga & Laporan Nasional',
-    metric_3_unit: 'Marketplace',
-    metric_3_label: 'Shopee, TikTok Shop, Blibli & Multi-Channel',
-    metric_4_unit: 'In-House',
-    metric_4_label: 'Sistem Otomasi Apps Script & Dashboard Audit',
+    metric_2_label: 'Sinkronisasi stok, harga & laporan nasional',
+    metric_3_unit: 'Toko',
+    metric_3_label: 'Shopee, TikTok Shop, Blibli & multi-channel',
+    metric_4_label: 'Dibangun penuh di Google Workspace tanpa biaya SaaS',
 
-    cases_eyebrow: 'STUDI KASUS SISTEM',
-    cases_title: '3 Sistem Utama Pengelolaan E-Commerce',
+    cases_eyebrow: '01 — STUDI KASUS SISTEM',
+    cases_title: 'Tiga alat kerja yang saya bangun untuk operasional harian',
     cases_desc:
-      'Setiap tangkapan layar dilengkapi tombol menu Apps Script interaktif di bagian atas bingkai untuk mendemonstrasikan kontrol 1-klik. Klik gambar mana pun untuk membuka mode zoom layar penuh.',
-    guide_menu: 'Klik tombol menu berwarna di toolbar atas gambar untuk mencoba simulasi menu Apps Script.',
-    guide_zoom: 'Klik area gambar atau tombol Perbesar untuk membaca detail angka tabel secara penuh.',
+      'Seluruh angka dan nama toko disanitasi memakai data dummy. Klik tombol menu di baris atas setiap pratinjau untuk melihat struktur perintah 1-klik aslinya, atau klik gambar untuk membuka mode zoom.',
 
-    label_problem: 'Masalah Bisnis',
-    label_system: 'Sistem yang Dibangun',
-    label_impact: 'Dampak Operasional',
+    label_problem: 'Masalah di Lapangan',
+    label_system: 'Yang Dibangun',
+    label_impact: 'Hasil Kerja',
+    label_tech_note: 'Di Balik Sistem',
     btn_zoom: 'Perbesar',
-    menu_demo_badge: 'Demo',
-    menu_dropdown_hint: 'Simulasi Menu Apps Script (1-Klik)',
-    stage_zoom_hint: 'Klik untuk Perbesar & Baca Detail',
+    menu_dropdown_hint: 'Menu Kustom Apps Script (1-Klik)',
 
-    wf_eyebrow: 'STUDI KASUS 04 • EFISIENSI ALUR KERJA',
-    wf_title: 'Otomasi Ekstraksi Data Seller Center (Browser Helper)',
+    wf_eyebrow: '02 — EFISIENSI ALUR KERJA',
+    wf_title: 'Menarik data Seller Center langsung ke Google Sheets',
     wf_desc:
-      'Menghubungkan antarmuka Seller Center multi-toko langsung ke database Google Sheets melalui skrip pembantu browser, menghilangkan proses ekspor-impor CSV berulang di 9 cabang.',
-    wf_before_badge: 'SEBELUM OTOMASI',
-    wf_before_title: 'Proses Manual & Rentan Selisih',
-    wf_b1_t: 'Ekspor Berulang per Toko',
-    wf_b1_d: 'Buka Seller Center satu per satu untuk 9 cabang & 15 toko, unduh file Excel/CSV kampanye, voucher, dan stok secara manual.',
-    wf_b2_t: 'Rekonsiliasi & Format Manual',
-    wf_b2_d: 'Menyamakan nama kolom berbeda antar marketplace, membersihkan baris duplikat, dan mencocokkan SKU secara manual dengan VLOOKUP.',
-    wf_b3_t: 'Lambat Mendeteksi Kebocoran',
-    wf_b3_d: 'Kenaikan harga master, voucher bolong, atau selisih ongkir baru ketahuan saat rekap akhir bulan setelah margin tergerus.',
-    wf_after_badge: 'SESUDAH OTOMASI',
-    wf_after_title: 'Pipeline 1-Klik Terintegrasi',
-    wf_a1_t: 'Tarik Data 1-Klik di Browser',
-    wf_a1_d: 'Skrip pembantu membaca metrik GMV resmi, status voucher aktif, dan daftar produk promo langsung dari halaman Seller Center.',
-    wf_a2_t: 'Sinkronisasi Otomatis ke Master Sheet',
-    wf_a2_d: 'Data masuk rapi ke tab arsip & dashboard, langsung dipadankan dengan kamus SKU dan harga modal terbaru via Apps Script.',
-    wf_a3_t: 'Peringatan Dini & Aksi Cepat',
-    wf_a3_d: 'Dashboard otomatis menyorot SKU wajib nol-kan, promo bentrok harga, hingga prioritas follow-up pelanggan siap eksekusi harian.',
+      'Selain Apps Script di dalam spreadsheet, saya memakai skrip pembantu di browser untuk membaca data kampanye, voucher, dan GMV resmi dari 15 toko tanpa ekspor-impor CSV berulang.',
+    wf_before_badge: 'SEBELUM',
+    wf_before_title: 'Ekspor manual & lambat mendeteksi selisih',
+    wf_b1_t: 'Unduh file satu per satu per cabang',
+    wf_b1_d: 'Membuka Seller Center di 9 cabang dan 15 toko untuk mengunduh laporan promo, voucher, dan stok harian secara manual.',
+    wf_b2_t: 'Merapikan format kolom yang berbeda',
+    wf_b2_d: 'Menyamakan header Shopee, TikTok Shop, dan Blibli, menghapus duplikat, lalu mencocokkan kode SKU satu per satu dengan VLOOKUP.',
+    wf_b3_t: 'Kebocoran baru terbaca di akhir bulan',
+    wf_b3_d: 'Kenaikan harga modal, voucher cabang yang bolong, atau selisih ongkir sering baru ketahuan saat rekap bulanan setelah margin tergerus.',
+    wf_after_badge: 'SESUDAH',
+    wf_after_title: 'Tarik data 1-klik ke satu master sheet',
+    wf_a1_t: 'Pembacaan langsung di halaman Seller Center',
+    wf_a1_d: 'Skrip pembantu menangkap GMV resmi campaign, status voucher aktif, dan daftar produk promo tanpa perlu bolak-balik unduh CSV.',
+    wf_a2_t: 'Otomatis cocok dengan kamus SKU & harga modal',
+    wf_a2_d: 'Data langsung masuk ke tab arsip dan dashboard, lalu divalidasi oleh Apps Script terhadap stok gudang dan perubahan harga master.',
+    wf_a3_t: 'Daftar kerja harian langsung siap eksekusi',
+    wf_a3_d: 'Anomali stok kosong, harga promo bentrok, dan antrean follow-up pelanggan muncul otomatis setiap pagi sebelum berdampak ke performa toko.',
 
-    skills_eyebrow: 'KOMPETENSI & TOOLS',
-    skills_title: 'Keahlian Inti E-Commerce & Sistem',
+    skills_eyebrow: '03 — KOMPETENSI & TOOLS',
+    skills_title: 'Ruang lingkup kerja dan perangkat utama',
     skill_1_title: 'Marketplace Management',
-    skill_1_desc: 'Pengelolaan toko harian lintas 9 cabang & 15 toko di Shopee, TikTok Shop, dan Blibli secara terstruktur.',
+    skill_1_desc: 'Pengelolaan katalog, ketersediaan stok, dan pencegahan pembatalan lintas 9 cabang & 15 toko di Shopee, TikTok Shop, dan Blibli.',
     skill_2_title: 'Commercial & Margin Governance',
-    skill_2_desc: 'Pengawasan struktur harga campaign, evaluasi dampak voucher terhadap margin, serta audit kebocoran ongkir & potongan platform.',
+    skill_2_desc: 'Pengawasan struktur harga campaign, evaluasi rasio biaya voucher terhadap GMV, serta audit selisih ongkir dan potongan platform.',
     skill_3_title: 'Automation & Data Systems',
-    skill_3_desc: 'Perancangan sistem kerja internal tanpa biaya software tambahan menggunakan ekosistem Google Workspace dan skrip browser.',
+    skill_3_desc: 'Merancang arsitektur spreadsheet, otomasi laporan berkala, dan skrip ekstraksi data yang dipakai langsung oleh tim cabang dan CS.',
 
-    contact_eyebrow: 'MARI BERDISKUSI',
-    contact_title: 'Tertarik Membahas Sistem & Strategi E-Commerce?',
+    contact_eyebrow: '04 — KONTAK',
+    contact_title: 'Terbuka untuk diskusi peran E-Commerce Specialist.',
     contact_desc:
-      'Terbuka untuk peluang peran E-Commerce Specialist, Marketplace Specialist, atau Commercial Data Specialist. Silakan hubungi melalui email atau LinkedIn, atau unduh CV lengkap saya.',
+      'Jika tim Anda sedang membutuhkan E-Commerce Specialist, Marketplace Specialist, atau Commercial Data Specialist yang terbiasa merapikan sistem kerja multi-toko, silakan hubungi saya langsung.',
     contact_email_label: 'Email',
     contact_copy: 'Salin',
     contact_copied: 'Tersalin',
@@ -106,12 +102,12 @@ const TRANSLATIONS = {
     contact_cv_action: 'Unduh CV Terbaru (PDF)',
 
     footer_disclaimer:
-      'Catatan Privasi: Seluruh nama toko, kode cabang, nama produk, nomor pesanan, nominal omset, dan identitas pelanggan pada tangkapan layar merupakan data simulasi (dummy) yang disanitasi demi menjaga kerahasiaan data perusahaan.',
+      'Catatan Privasi: Seluruh nama toko, kode cabang, nama produk, nomor pesanan, nominal omset, dan identitas pelanggan pada tangkapan layar merupakan data simulasi (dummy) demi menjaga kerahasiaan data perusahaan.',
     lb_reset: 'Pas Layar',
     lb_hint: 'Klik ganda gambar atau gunakan + / − untuk zoom, geser saat diperbesar, atau tekan Esc untuk menutup.',
-    toast_menu_title: 'Simulasi Otomasi 1-Klik',
-    toast_menu_prefix: 'Menjalankan perintah',
-    toast_menu_suffix: 'Di sistem produksi, aksi ini memproses sinkronisasi & pembaruan tab secara otomatis.',
+    toast_menu_title: 'Pratinjau Perintah Apps Script',
+    toast_menu_prefix: 'Memicu perintah',
+    toast_menu_suffix: 'Di spreadsheet asli, tombol ini langsung menjalankan sinkronisasi dan pembaruan tab terkait.',
     toast_copy_title: 'Email Disalin',
     toast_copy_msg: 'Alamat email berhasil disalin ke clipboard.'
   },
@@ -123,73 +119,69 @@ const TRANSLATIONS = {
     nav_contact: 'Contact',
     nav_cv: 'Download CV',
 
-    hero_badge: 'E-Commerce Specialist',
-    hero_title_1: 'Building Automation Systems for',
-    hero_title_2: 'Multi-Branch & Marketplace Scale.',
+    hero_kicker: 'E-COMMERCE SPECIALIST — YOGYAKARTA, ID',
+    hero_title:
+      'Managing 15 stores across 9 branches with in-house tools built in Google Sheets & Apps Script.',
     hero_subtitle:
-      'I am Wolfhardus Alexander Rabu. With 4+ years as an E-Commerce Specialist managing 9 branches and 15 marketplace stores, I design in-house stock audit systems, campaign & voucher margin controls, and actionable retention dashboards powered by Google Apps Script to cut manual work and protect profitability.',
-    hero_cta_cases: 'Explore Case Studies',
+      'I am Wolfhardus Alexander Rabu. Over 4+ years handling Shopee, TikTok Shop, and Blibli, I built internal tools so warehouse stock stays aligned with storefronts, campaign and voucher margins stay protected, and CS teams get a clear customer follow-up list every morning.',
+    hero_cta_cases: 'View 3 Core Systems',
     hero_cta_cv: 'Download CV (PDF)',
-    hero_cta_contact: 'Get in Touch',
+    hero_cta_contact: 'Contact',
 
     metric_1_unit: 'Years',
-    metric_1_label: 'E-Commerce Specialist & Marketing Experience',
+    metric_1_label: 'Hands-on experience as an E-Commerce Specialist',
     metric_2_unit: 'Branches',
-    metric_2_label: 'National Stock, Pricing & Reporting Coordination',
-    metric_3_unit: 'Marketplaces',
-    metric_3_label: 'Shopee, TikTok Shop, Blibli & Multi-Channel',
-    metric_4_unit: 'In-House',
-    metric_4_label: 'Google Apps Script Automation & Audit Dashboards',
+    metric_2_label: 'National stock, pricing & reporting coordination',
+    metric_3_unit: 'Stores',
+    metric_3_label: 'Shopee, TikTok Shop, Blibli & multi-channel',
+    metric_4_label: 'Built entirely inside Google Workspace with zero SaaS cost',
 
-    cases_eyebrow: 'SYSTEM CASE STUDIES',
-    cases_title: '3 Core E-Commerce Automation Systems',
+    cases_eyebrow: '01 — SYSTEM CASE STUDIES',
+    cases_title: 'Three internal tools built for daily multi-store work',
     cases_desc:
-      'Each screenshot features an interactive Apps Script menu button in the top toolbar to demonstrate 1-click controls. Click any image to open fullscreen zoom mode.',
-    guide_menu: 'Click the highlighted menu button in the top toolbar of any viewer to preview the Apps Script dropdown.',
-    guide_zoom: 'Click any screenshot or the Zoom button to inspect detailed dashboard figures at full clarity.',
+      'All store names and figures are anonymized with dummy data. Click the custom menu button in each viewer toolbar to inspect the real 1-click commands, or click any screenshot to zoom.',
 
-    label_problem: 'Business Challenge',
-    label_system: 'System Built',
-    label_impact: 'Business Impact',
+    label_problem: 'On-the-Ground Issue',
+    label_system: 'What I Built',
+    label_impact: 'Practical Outcome',
+    label_tech_note: 'Under the Hood',
     btn_zoom: 'Zoom',
-    menu_demo_badge: 'Demo',
-    menu_dropdown_hint: 'Apps Script Menu Preview (1-Click)',
-    stage_zoom_hint: 'Click to Zoom & Inspect Details',
+    menu_dropdown_hint: 'Apps Script Custom Menu (1-Click)',
 
-    wf_eyebrow: 'CASE STUDY 04 • WORKFLOW EFFICIENCY',
-    wf_title: 'Seller Center Data Extraction Automation (Browser Helper)',
+    wf_eyebrow: '02 — WORKFLOW EFFICIENCY',
+    wf_title: 'Pulling Seller Center data straight into Google Sheets',
     wf_desc:
-      'Bridging multi-store Seller Center interfaces directly into Google Sheets databases via browser helper scripts, eliminating repetitive CSV export-import cycles across 9 branches.',
-    wf_before_badge: 'BEFORE AUTOMATION',
-    wf_before_title: 'Manual & Error-Prone Process',
-    wf_b1_t: 'Repetitive Exports per Store',
-    wf_b1_d: 'Opening Seller Center one by one across 9 branches & 15 stores to manually download campaign, voucher, and stock spreadsheets.',
-    wf_b2_t: 'Manual Formatting & Reconciliation',
-    wf_b2_d: 'Standardizing different column headers across platforms, deduplicating rows, and matching SKUs manually via VLOOKUP.',
-    wf_b3_t: 'Delayed Leakage Detection',
-    wf_b3_d: 'Master price hikes, missing vouchers, or shipping fee discrepancies were only caught during month-end recaps after margin erosion.',
-    wf_after_badge: 'AFTER AUTOMATION',
-    wf_after_title: 'Integrated 1-Click Pipeline',
-    wf_a1_t: '1-Click Browser Capture',
-    wf_a1_d: 'Helper scripts read official GMV metrics, active voucher statuses, and campaign product lists directly from Seller Center pages.',
-    wf_a2_t: 'Automated Master Sheet Sync',
-    wf_a2_d: 'Structured data flows straight into archive & dashboard tabs, automatically cross-checked against SKU dictionaries and updated base prices.',
-    wf_a3_t: 'Early Alerts & Daily Action Lists',
-    wf_a3_d: 'Dashboards instantly highlight zero-stock SKUs, price-conflict promos, and prioritized customer retention queues ready for daily execution.',
+      'Beyond spreadsheet scripts, I use browser helper scripts to capture campaign stats, active vouchers, and official GMV across 15 stores without repetitive CSV downloads.',
+    wf_before_badge: 'BEFORE',
+    wf_before_title: 'Manual exports & late discrepancy discovery',
+    wf_b1_t: 'Downloading files one store at a time',
+    wf_b1_d: 'Opening Seller Center across 9 branches and 15 stores to manually export daily promo, voucher, and inventory reports.',
+    wf_b2_t: 'Cleaning inconsistent marketplace columns',
+    wf_b2_d: 'Aligning different headers from Shopee, TikTok Shop, and Blibli, removing duplicates, and matching SKUs via manual VLOOKUPs.',
+    wf_b3_t: 'Margin leaks spotted only at month-end',
+    wf_b3_d: 'Base price hikes, missing branch vouchers, or shipping fee gaps were often discovered only during monthly closing.',
+    wf_after_badge: 'AFTER',
+    wf_after_title: '1-click capture into one master sheet',
+    wf_a1_t: 'Direct capture on Seller Center pages',
+    wf_a1_d: 'Helper scripts read official campaign GMV, active voucher coverage, and promo SKU lists straight from the browser.',
+    wf_a2_t: 'Auto-checked against SKU dictionary & base cost',
+    wf_a2_d: 'Data lands cleanly in archive and dashboard tabs, immediately validated by Apps Script against warehouse stock and updated prices.',
+    wf_a3_t: 'Daily action list ready every morning',
+    wf_a3_d: 'Zero-stock alerts, price-conflict promos, and prioritized customer follow-ups surface automatically before hurting store performance.',
 
-    skills_eyebrow: 'COMPETENCIES & TOOLS',
-    skills_title: 'Core E-Commerce & Systems Expertise',
+    skills_eyebrow: '03 — SKILLS & TOOLING',
+    skills_title: 'Core responsibilities and everyday stack',
     skill_1_title: 'Marketplace Management',
-    skill_1_desc: 'Structured daily store management across 9 branches and 15 stores on Shopee, TikTok Shop, and Blibli.',
+    skill_1_desc: 'Catalog governance, inventory synchronization, and stockout cancellation prevention across 9 branches and 15 stores on Shopee, TikTok Shop, and Blibli.',
     skill_2_title: 'Commercial & Margin Governance',
-    skill_2_desc: 'Campaign price supervision, voucher margin impact monitoring, and platform fee / shipping discrepancy auditing.',
+    skill_2_desc: 'Campaign price supervision, voucher-to-GMV cost ratio guardrails, and shipping discrepancy or excessive platform fee auditing.',
     skill_3_title: 'Automation & Data Systems',
-    skill_3_desc: 'Designing internal zero-subscription automation pipelines using Google Workspace ecosystems and browser scripting.',
+    skill_3_desc: 'Designing spreadsheet architectures, scheduled reporting triggers, and browser data capture scripts used daily by branch and CS teams.',
 
-    contact_eyebrow: 'LET’S CONNECT',
-    contact_title: 'Interested in Scalable E-Commerce Systems?',
+    contact_eyebrow: '04 — CONTACT',
+    contact_title: 'Open to E-Commerce Specialist roles.',
     contact_desc:
-      'Open to E-Commerce Specialist, Marketplace Specialist, or Commercial Data Specialist roles. Reach out via email or LinkedIn, or download my latest CV.',
+      'If your team is looking for an E-Commerce Specialist, Marketplace Specialist, or Commercial Data Specialist who builds clean multi-store workflows, feel free to reach out.',
     contact_email_label: 'Email',
     contact_copy: 'Copy',
     contact_copied: 'Copied',
@@ -197,19 +189,19 @@ const TRANSLATIONS = {
     contact_cv_action: 'Download Latest CV (PDF)',
 
     footer_disclaimer:
-      'Privacy Notice: All store names, branch codes, product names, order IDs, revenue numbers, and customer details shown in screenshots are anonymized simulation (dummy) data created to protect company confidentiality.',
+      'Privacy Notice: All store names, branch codes, product names, order IDs, revenue figures, and customer details shown in screenshots are anonymized simulation (dummy) data.',
     lb_reset: 'Fit Screen',
     lb_hint: 'Double-click image or use + / − to zoom, drag to pan while zoomed, or press Esc to close.',
-    toast_menu_title: '1-Click Automation Preview',
+    toast_menu_title: 'Apps Script Command Preview',
     toast_menu_prefix: 'Triggered command',
-    toast_menu_suffix: 'In production, this action automatically executes cross-sheet synchronization and dashboard updates.',
+    toast_menu_suffix: 'In the live sheet, this immediately runs cross-tab synchronization and updates the view.',
     toast_copy_title: 'Email Copied',
     toast_copy_msg: 'Email address has been copied to your clipboard.'
   }
 };
 
 /* ============================================================================
-   3. STRUKTUR MENU APPS SCRIPT INTERAKTIF (SOLUSI 1)
+   3. STRUKTUR MENU APPS SCRIPT INTERAKTIF (SESUAI MENU ASLI GOOGLE SHEETS)
    ============================================================================ */
 const BRANCH_SUBMENU = [
   '1. CABANG A', '2. CABANG B', '3. CABANG C', '4. CABANG D',
@@ -310,29 +302,34 @@ const APPS_MENUS = {
 const CASE_STUDIES = [
   {
     id: 'case-1',
-    number: 'CASE STUDY 01',
-    tags: ['Google Apps Script', 'SKU Matching', '9 Branches', 'Cancellation Audit'],
+    indexNum: '01',
+    number: 'CASE 01',
+    tags: ['Apps Script', 'SKU Matching', '9 Branches', 'Auto-Trigger'],
     id_copy: {
-      title: 'Sistem Audit Stok Multi-Cabang & Pelacakan Pembatalan Kosong',
+      title: 'Audit Stok Multi-Cabang & Pelacakan Pembatalan Kosong',
       summary:
-        'Menghilangkan selisih stok antara gudang fisik (ERP/Accurate) dan 15 etalase marketplace sekaligus merekap pesanan batal akibat stok kosong secara otomatis dengan penjadwalan berkala.',
+        'Menyamakan stok gudang fisik (Accurate) dengan 15 toko marketplace secara cepat, sekaligus merekap pesanan yang batal karena stok kosong agar tidak terulang.',
+      techNote:
+        'Kamus SKU lintas channel dengan aturan fallback gudang pusat, penanda status BARU/BELUM anti-reset, serta deteksi otomatis batal ulang dan pesanan instan/sameday.',
       problem:
-        'Dengan 9 cabang dan ribuan variasi SKU, pengecekan stok kosong secara manual menyebabkan overselling, pembatalan pesanan berulang (terutama instan/sameday), dan penalti performa toko.',
+        'Pengecekan manual ribuan SKU di 9 cabang memicu overselling, pembatalan berulang pada pesanan instan/sameday, dan penurunan skor kesehatan toko.',
       system:
-        'Skrip pencocokan SKU otomatis lintas cabang untuk mendeteksi item wajib NOL-KAN MP dan ISI STOK, dipadukan dengan pelacak Pembatalan Kosong (kategori gudang vs vendor) berstatus anti-reset & jadwal otomatis.',
+        'Skrip pencocokan SKU otomatis untuk daftar NOL-KAN MP dan ISI STOK, ditambah pelacak Pembatalan Kosong (Kosong Gudang vs Vendor) dengan jadwal sinkron 4 jam / harian.',
       impact:
-        'Tim langsung menerima daftar aksi harian yang terprioritas (BARU vs BELUM) tanpa cek manual satu per satu, menekan risiko batal ulang dan menjaga skor kesehatan toko.'
+        'Tim cabang langsung menerima daftar aksi yang sudah terpilah tiap hari tanpa cek satu per satu, menekan batal ulang dan menjaga performa etalase.'
     },
     en_copy: {
       title: 'Multi-Branch Stock Audit & Out-of-Stock Cancellation Tracker',
       summary:
-        'Eliminating stock mismatches between physical warehouse inventory and 15 marketplace storefronts while automatically logging stockout cancellations on a scheduled trigger.',
+        'Keeping warehouse inventory (Accurate ERP) aligned with 15 marketplace storefronts while automatically logging stockout cancellations before they repeat.',
+      techNote:
+        'Cross-channel SKU dictionary with central-warehouse fallback rules, anti-reset NEW/PENDING status retention, and instant/sameday repeat-cancellation alerts.',
       problem:
-        'Managing thousands of SKUs across 9 branches manually led to overselling, repeated instant/sameday order cancellations, and marketplace store penalty risks.',
+        'Checking thousands of SKUs manually across 9 branches caused overselling, repeat instant/sameday cancellations, and marketplace store penalty risks.',
       system:
-        'Automated cross-branch SKU matching scripts flagging zero-out (NOL-KAN MP) and restock actions, paired with a scheduled Stockout Cancellation Tracker separating warehouse vs. vendor shortages with anti-reset tracking.',
+        'Automated SKU matcher splitting zero-out (NOL-KAN MP) and restock actions, paired with a scheduled Stockout Cancellation Tracker separating warehouse vs. vendor shortages.',
       impact:
-        'Teams receive clear daily prioritized checklists (NEW vs. PENDING) with zero manual cross-checking, preventing repeat cancellations and safeguarding store health.'
+        'Branch teams work off a clean, prioritized daily checklist with zero manual VLOOKUPs—cutting repeat stockout cancellations and protecting store health.'
     },
     slides: [
       {
@@ -343,49 +340,54 @@ const CASE_STUDIES = [
         title_id: 'Cek Stok Akun Nasional & Cabang',
         title_en: 'National & Branch Stock Audit',
         caption_id:
-          'Memisahkan otomatis daftar produk wajib dinolkan di marketplace (stok gudang 0) dan produk siap isi stok, lengkap dengan status pencocokan kamus SKU.',
+          'Memisahkan daftar produk wajib dinolkan di marketplace (stok gudang 0) dan produk siap isi stok, lengkap dengan status pencocokan kamus SKU.',
         caption_en:
-          'Automatically separates SKUs requiring immediate marketplace zero-out (warehouse stock 0) from restock opportunities, complete with SKU dictionary matching statuses.'
+          'Separates SKUs requiring immediate marketplace zero-out (warehouse stock 0) from restock items, complete with SKU dictionary matching statuses.'
       },
       {
         file: 'PEMBATALAN KOSONG.png',
         menuKey: 'pembatalan',
-        tab_id: 'Rekap Pembatalan Kosong',
-        tab_en: 'Stockout Cancellation Log',
+        tab_id: 'Pembatalan Kosong',
+        tab_en: 'Stockout Cancellations',
         title_id: 'Rekap & Checklist SKU Pembatalan Kosong',
         title_en: 'Stockout Cancellation Summary & Checklist',
         caption_id:
-          'Merekap frekuensi pembatalan, kategori penyebab (Kosong Gudang vs Kosong Vendor), deteksi pesanan instan/sameday, dan rekomendasi tindakan otomatis.',
+          'Merekap frekuensi batal, penyebab (Kosong Gudang vs Kosong Vendor), dampak pesanan instan/sameday, dan rekomendasi tindakan otomatis.',
         caption_en:
-          'Aggregates cancellation frequency, root cause (Warehouse vs. Vendor shortage), instant/sameday impact, and automated recommended actions.'
+          'Logs cancellation frequency, root cause (Warehouse vs. Vendor shortage), instant/sameday impact, and automated action recommendations.'
       }
     ]
   },
   {
     id: 'case-2',
-    number: 'CASE STUDY 02',
-    tags: ['Campaign Control', 'Voucher Margin Radar', 'Shipping Audit', 'Auto-Archive'],
+    indexNum: '02',
+    number: 'CASE 02',
+    tags: ['Campaign Control', 'Voucher Radar', 'Shipping Audit', 'Auto-Archive'],
     id_copy: {
-      title: 'Pusat Kontrol Campaign, Radar Voucher & Audit Selisih Ongkir',
+      title: 'Kontrol Campaign, Radar Voucher & Audit Selisih Ongkir',
       summary:
-        'Ekosistem pengawasan komersial terpadu untuk memantau jadwal campaign 8–9 cabang, mendeteksi harga master naik sebelum merugi, menjaga kuota voucher anti-bolong, dan mengaudit kebocoran ongkir/potongan >20%.',
+        'Satu pusat kendali untuk mengawasi jadwal campaign antar cabang, mendeteksi kenaikan harga modal sebelum promo merugi, menjaga kuota voucher, dan menyaring transaksi bocor ongkir/potongan >20%.',
+      techNote:
+        'Validasi harga master harian, perbandingan Omset DB vs GMV Resmi Seller Center, penguncian arsip omset otomatis tiap tanggal 1, dan alarm potongan bersih >20%.',
       problem:
-        'Banyaknya campaign berjalan paralel membuat kenaikan harga modal, promo bentrok, voucher kosong di cabang tertentu, dan selisih berat/ongkir kurir sering luput hingga menggerus margin bersih.',
+        'Campaign paralel di banyak cabang membuat kenaikan harga modal, promo bentrok, voucher kosong, dan selisih ongkir kurir sering luput hingga menggerus margin.',
       system:
-        'Dashboard kalender campaign lintas cabang dengan validasi harga master otomatis, Radar Anti-Bolong Voucher dengan batas rasio biaya, arsip kunci omset bulanan, dan modul Audit Selisih Ongkir & Potongan >20%.',
+        'Dashboard kalender campaign lintas cabang, Radar Anti-Bolong Voucher dengan panduan rasio biaya, arsip omset terkunci bulanan, dan modul Audit Selisih Ongkir.',
       impact:
-        'Seluruh anomali harga campaign, status voucher tiap cabang, dan transaksi tekor/bocor ongkir terdeteksi dalam satu layar kontrol sebelum menimbulkan kerugian berulang.'
+        'Anomali harga campaign, cabang tanpa voucher aktif, dan order minus/tekor langsung muncul di satu layar sebelum menimbulkan kerugian berulang.'
     },
     en_copy: {
-      title: 'Campaign Control Hub, Voucher Margin Radar & Shipping Audit',
+      title: 'Campaign Control Hub, Voucher Radar & Shipping Audit',
       summary:
-        'A unified commercial governance suite monitoring parallel campaigns across branches, flagging base price increases before losses occur, guarding voucher coverage, and auditing shipping/fee leakages >20%.',
+        'One control center to monitor branch campaigns, flag base cost increases before promos lose money, prevent voucher coverage gaps, and catch shipping or >20% fee leakages.',
+      techNote:
+        'Daily master price checks, DB Revenue vs. Official Seller Center GMV comparison, automated 1st-of-month archive locking, and >20% net deduction flags.',
       problem:
-        'Running concurrent marketplace campaigns made base cost hikes, conflicting discounts, unconfigured branch vouchers, and courier weight discrepancies easy to miss—silently eroding net margins.',
+        'Running concurrent branch campaigns made base price hikes, conflicting promos, missing store vouchers, and courier weight gaps easy to miss.',
       system:
-        'Cross-branch campaign calendar dashboard with automated master price validation, Anti-Gap Voucher Radar with cost-ratio guardrails, locked monthly revenue archives, and a Shipping Discrepancy & >20% Fee Auditor.',
+        'Cross-branch campaign calendar dashboard, Anti-Gap Voucher Radar with cost-ratio guardrails, locked monthly revenue archives, and a Shipping Discrepancy Auditor.',
       impact:
-        'Price conflicts, branch voucher gaps, and negative-margin orders are surfaced proactively in one control hub before causing recurring financial leakage.'
+        'Price conflicts, uncovered branches, and negative-margin orders surface proactively in one hub before turning into recurring financial loss.'
     },
     slides: [
       {
@@ -396,9 +398,9 @@ const CASE_STUDIES = [
         title_id: 'Kalender & Ringkasan Campaign Multi-Cabang',
         title_en: 'Multi-Branch Campaign Calendar & Summary',
         caption_id:
-          'Memantau status aktif 8 cabang, peringatan SKU Master Naik/Belum Potong, perbandingan Omset DB vs GMV Resmi Seller Center, serta navigasi cepat daftar campaign.',
+          'Memantau 8 cabang aktif, peringatan SKU Master Naik/Belum Potong, perbandingan Omset DB vs GMV Resmi Seller Center, serta navigasi daftar campaign.',
         caption_en:
-          'Monitors active statuses across 8 branches, base-price hike & uncut SKU alerts, DB Revenue vs. Official Seller Center GMV, and quick campaign directory navigation.'
+          'Tracks 8 active branches, master price hike & uncut SKU alerts, DB Revenue vs. Official Seller Center GMV, and quick campaign directory links.'
       },
       {
         file: 'LIST CAMPAIGN LIST VOUCHER.png',
@@ -408,85 +410,90 @@ const CASE_STUDIES = [
         title_id: 'Radar Anti-Bolong Voucher & Panduan Margin',
         title_en: 'Anti-Gap Voucher Radar & Margin Guardrails',
         caption_id:
-          'Mengawasi ketersediaan voucher dan diskon ongkir lintas cabang beserta persentase biaya promo terhadap GMV agar tidak terjadi voucher kosong atau pembengkakan biaya.',
+          'Mengawasi ketersediaan voucher dan diskon ongkir tiap cabang beserta rasio biaya promo terhadap GMV agar tidak bolong atau membengkak.',
         caption_en:
-          'Tracks active voucher and shipping discount coverage per branch alongside promo cost-to-GMV ratios to prevent coverage gaps or margin overrun.'
+          'Tracks active voucher and shipping discount coverage per branch alongside promo cost-to-GMV ratios to avoid coverage gaps or margin overrun.'
       },
       {
         file: 'CEK SELISIH ONGKIR.png',
         menuKey: 'ongkir',
-        tab_id: 'Audit Selisih Ongkir',
-        tab_en: 'Shipping Loss Audit',
+        tab_id: 'Audit Ongkir',
+        tab_en: 'Shipping Audit',
         title_id: 'Sistem Audit Selisih Ongkir, Retur & Potongan > 20%',
         title_en: 'Shipping Discrepancy, Return & >20% Fee Audit',
         caption_id:
-          'Mendeteksi otomatis pesanan minus/tekor, selisih ongkir dibayar pembeli vs tagihan kurir, beban retur, dan potongan bersih platform di atas ambang 20%.',
+          'Menandai otomatis pesanan minus/tekor, selisih ongkir pembeli vs tagihan kurir, beban retur, dan potongan bersih platform di atas 20%.',
         caption_en:
-          'Automatically flags negative-margin orders, buyer vs. courier shipping discrepancies, return shipping burdens, and net platform deductions exceeding 20%.'
+          'Flags negative-margin orders, buyer vs. courier shipping gaps, return shipping costs, and net platform deductions above 20%.'
       },
       {
         file: 'LIST CAMPAIGN LIST CAMPAIGN.png',
         menuKey: 'campaign',
         tab_id: 'Daftar Campaign',
-        tab_en: 'Campaign Directory',
+        tab_en: 'Campaign List',
         title_id: 'Monitoring Detail Campaign & Status Potong Harga',
-        title_en: 'Detailed Campaign & Price-Cut Status Monitor',
+        title_en: 'Detailed Campaign & Price-Cut Monitor',
         caption_id:
-          'Daftar seluruh campaign aktif per cabang dengan progres SKU sudah/belum dipotong, deteksi perubahan harga master, serta kontribusi omset SKU.',
+          'Daftar seluruh campaign aktif per cabang dengan progres SKU sudah/belum dipotong, deteksi perubahan harga master, dan omset SKU.',
         caption_en:
-          'Full directory of active branch campaigns tracking completed vs. pending price cuts, master price mismatches, and SKU revenue contribution.'
+          'Full list of active branch campaigns tracking completed vs. pending price cuts, master price changes, and SKU revenue.'
       },
       {
         file: 'LIST CAMPAIGN ARSIP OMSET.png',
         menuKey: 'campaign',
         tab_id: 'Arsip Omset',
-        tab_en: 'Locked Revenue Archive',
+        tab_en: 'Revenue Archive',
         title_id: 'Arsip Rekap Omset Campaign Bulanan (Terkunci)',
         title_en: 'Monthly Locked Campaign Revenue Archive',
         caption_id:
-          'Snapshot rekap omset total vs estimasi GMV campaign dan rasio kontribusi per cabang yang terkunci otomatis setiap pergantian bulan untuk evaluasi historis.',
+          'Snapshot omset total vs estimasi GMV campaign dan rasio kontribusi per cabang yang terkunci otomatis setiap ganti bulan.',
         caption_en:
-          'Automatically locked month-end snapshots comparing total revenue, estimated campaign GMV, and contribution ratios per branch for historical tracking.'
+          'Month-end locked snapshots comparing total revenue, estimated campaign GMV, and contribution ratios per branch.'
       },
       {
         file: 'LIST CAMPAIGN GMV RESMI SC.png',
         menuKey: 'campaign',
         tab_id: 'GMV Resmi SC',
-        tab_en: 'Official SC GMV',
+        tab_en: 'Official GMV',
         title_id: 'Data GMV Resmi Campaign Mega (Seller Center)',
         title_en: 'Official Seller Center Campaign GMV Log',
         caption_id:
-          'Konsolidasi atribusi GMV resmi, pesanan, dan unit terjual YTD dari Seller Center seluruh cabang yang terhubung langsung ke panel KPI Dashboard.',
+          'Konsolidasi GMV resmi, jumlah pesanan, dan unit terjual YTD dari Seller Center seluruh cabang yang langsung tersambung ke Dashboard.',
         caption_en:
-          'Consolidated YTD official GMV attribution, orders, and units sold synced from Seller Center across branches directly into the main KPI dashboard.'
+          'Consolidated YTD official GMV, order counts, and units sold from Seller Center across branches, wired directly into the KPI panel.'
       }
     ]
   },
   {
     id: 'case-3',
-    number: 'CASE STUDY 03',
-    tags: ['Actionable Insight', 'Retention System', 'Product Diagnostics', 'CS KPI Tracking'],
+    indexNum: '03',
+    number: 'CASE 03',
+    tags: ['Actionable Insight', 'Retention Queue', 'SKU Diagnostics', 'CS Scorecard'],
     id_copy: {
-      title: 'Dashboard Actionable Insight, Diagnostik Produk & Retensi Pelanggan',
+      title: 'Actionable Insight, Diagnostik Produk & Retensi Pelanggan',
       summary:
-        'Sistem analitik penjualan yang mengubah riwayat transaksi mentah menjadi daftar prioritas follow-up pelanggan siap pakai bagi tim CS, lengkap dengan diagnosa akar masalah SKU turun dan scorecard hasil closing.',
+        'Mengubah riwayat transaksi mentah menjadi daftar prioritas follow-up pelanggan siap pakai untuk tim CS, lengkap dengan diagnosa penyebab SKU turun dan rekap omset hasil closing.',
+      techNote:
+        'Skor prioritas dari rasio keterlambatan siklus beli pribadi, perbandingan harga Marketplace vs Web otomatis, batas anti-spam follow-up, dan auto-closing log.',
       problem:
-        'Data transaksi historis dan penurunan omset SKU sebelumnya hanya berhenti di laporan pasif—tim CS tidak tahu pelanggan mana yang mulai menjauh, kapan jadwal paling tepat menghubungi, dan produk apa yang harus ditawarkan.',
+        'Laporan penjualan bulanan sebelumnya hanya pasif—tim tidak tahu pelanggan repeat mana yang mulai berhenti beli, kapan harus disapa, atau kenapa omset SKU tertentu turun.',
       system:
-        'Mesin skoring prioritas berbasis siklus belanja pribadi pelanggan, pembanding harga Marketplace vs Web otomatis, generator draf follow-up siap kirim dengan aturan anti-spam, diagnostik penyebab penurunan SKU, dan rekap hasil FU per PIC CS.',
+        'Mesin antrean prioritas retensi beserta draf pesan WA dan selisih harga Web, klasifikasi akar masalah SKU turun, serta scorecard KPI follow-up per PIC CS.',
       impact:
-        'Meningkatkan ketepatan eksekusi retensi pelanggan secara terukur, memetakan akar masalah produk turun (pelanggan berhenti, stok kosong, atau kalah harga), serta memudahkan evaluasi realisasi omset hasil follow-up.'
+        'Tim CS bekerja berdasarkan daftar prioritas yang terukur setiap hari, penyebab penurunan SKU langsung terpetakan, dan omset hasil win-back tercatat otomatis.'
     },
     en_copy: {
-      title: 'Actionable Insight Dashboard, Product Diagnostics & Retention System',
+      title: 'Actionable Insight, Product Diagnostics & Customer Retention',
       summary:
-        'A sales analytics system converting raw transaction history into prioritized customer follow-up queues for the CS team, paired with SKU drop diagnostics and closing KPI scorecards.',
+        'Turning raw order logs into a daily prioritized follow-up queue for CS teams, paired with SKU decline root-cause diagnostics and automated closing scorecards.',
+      techNote:
+        'Priority scoring from each buyer’s personal repurchase cycle, automated Marketplace vs. Web savings comparison, anti-spam outreach caps, and auto-closing logs.',
       problem:
-        'Historical sales reports remained passive—teams lacked visibility into which repeat buyers were lapsing, optimal follow-up timing, competitive web pricing hooks, and the true root causes behind declining SKUs.',
+        'Monthly sales sheets stayed passive—teams lacked clarity on which repeat buyers were lapsing, when to reach out, or why specific SKUs dropped.',
       system:
-        'Customer priority scoring based on individual repurchase cycles, automated Marketplace vs. Web price comparison, anti-spam follow-up draft generator, SKU decline root-cause diagnostics, and PIC CS closing scorecards.',
+        'Retention priority engine with tailored WhatsApp drafts and Web price hooks, automated SKU decline classification, and per-PIC CS follow-up KPI scorecards.',
       impact:
-        'Turns raw order logs into structured daily retention workflows, isolates why specific SKUs drop (churned key buyer, stockout, or price gap), and tracks real recovered revenue transparently.'
+        'CS teams follow a structured daily queue instead of guesswork, SKU drop causes are isolated immediately, and recovered win-back revenue is tracked automatically.'
     },
     slides: [
       {
@@ -495,11 +502,11 @@ const CASE_STUDIES = [
         tab_id: 'Dashboard Diagnostik',
         tab_en: 'Diagnostic Dashboard',
         title_id: 'Antrean Prioritas Retensi, Harga Web & Draf Follow-Up',
-        title_en: 'Retention Priority Queue, Web Pricing & Follow-Up Drafts',
+        title_en: 'Retention Priority Queue, Web Pricing & Outreach Drafts',
         caption_id:
-          'Menghitung rasio keterlambatan dari siklus beli tiap pelanggan, membandingkan selisih hemat Marketplace vs Web, mengatur batas anti-spam, dan menyusun draf pesan WA otomatis.',
+          'Menghitung keterlambatan dari siklus beli tiap pelanggan, membandingkan hemat Marketplace vs Web, mengatur batas anti-spam, dan membuat draf WA otomatis.',
         caption_en:
-          'Calculates delay ratios against each buyer’s personal purchase cycle, compares Marketplace vs. Web savings, enforces anti-spam caps, and auto-generates tailored outreach drafts.'
+          'Measures delay against each customer’s repurchase cycle, compares Marketplace vs. Web savings, enforces anti-spam caps, and builds tailored outreach drafts.'
       },
       {
         file: 'ACTIONABLE INSIGHT DIAGNOSTIK PRODUK.png',
@@ -509,17 +516,17 @@ const CASE_STUDIES = [
         title_id: 'Diagnostik Penyebab Penurunan & Kenaikan SKU',
         title_en: 'SKU Growth & Decline Root-Cause Diagnostics',
         caption_id:
-          'Mengklasifikasikan otomatis penyebab penurunan tiap SKU (Customer Utama Berhenti, Stok Kosong, Kalah Harga/Pindah, atau Musiman) disertai panduan batas diskon berbasis margin.',
+          'Mengelompokkan otomatis penyebab penurunan tiap SKU (Customer Utama Berhenti, Stok Kosong, Kalah Harga, atau Musiman) lengkap dengan batas diskon aman margin.',
         caption_en:
-          'Automatically classifies why individual SKUs drop (Key Customer Churned, Stockout, Price Competition, or Seasonal) alongside margin-safe discounting guidelines.'
+          'Classifies why individual SKUs drop (Key Customer Churned, Stockout, Price Gap, or Seasonal) alongside margin-safe discount limits.'
       },
       {
         file: 'ACTIONABLE INSIGHT REKAP HASIL FU CS.png',
         menuKey: 'analisa',
         tab_id: 'Rekap Hasil FU CS',
-        tab_en: 'CS Follow-Up Scorecard',
+        tab_en: 'CS Scorecard',
         title_id: 'Scorecard KPI Follow-Up CS, Rekap per Lapak & Log Closing',
-        title_en: 'CS Follow-Up KPI Scorecard, Store Recap & Closing Log',
+        title_en: 'CS Follow-Up KPI Scorecard, Channel Recap & Closing Log',
         caption_id:
           'Memantau Response Rate, Win-Back Rate, progres mingguan, kontribusi per lapak, hingga log rincian omset closing hasil follow-up secara otomatis.',
         caption_en:
@@ -530,7 +537,7 @@ const CASE_STUDIES = [
 ];
 
 /* ============================================================================
-   5. STATE & INISIALISASI APLIKASI
+   5. STATE & HELPERS
    ============================================================================ */
 let currentLang = localStorage.getItem('portfolio_lang') || 'id';
 if (!TRANSLATIONS[currentLang]) currentLang = 'id';
@@ -560,8 +567,17 @@ function t(key) {
   return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.id[key] || key;
 }
 
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 /* ============================================================================
-   6. RENDER KONFIGURASI KONTAK, CV & FOTO HERO DINAMIS
+   6. KONFIGURASI KONTAK, CV & FOTO HERO DINAMIS
    ============================================================================ */
 function applySiteConfig() {
   const cvUrl = assetPath(SITE_CONFIG.cvFile);
@@ -607,7 +623,7 @@ function applySiteConfig() {
 }
 
 /* ============================================================================
-   7. RENDER STUDI KASUS & MENU APPS SCRIPT INTERAKTIF
+   7. RENDER STUDI KASUS (EDITORIAL ASIMETRIS) & MENU APPS SCRIPT
    ============================================================================ */
 function buildMenuDropdownHTML(menuKey) {
   const menu = APPS_MENUS[menuKey];
@@ -628,7 +644,7 @@ function buildMenuDropdownHTML(menuKey) {
         <div class="apps-submenu-wrap">
           <button type="button" class="apps-menu-item js-submenu-toggle">
             <span>${escapeHtml(item.label)}</span>
-            <span class="submenu-arrow">▶</span>
+            <span class="submenu-arrow">&#9656;</span>
           </button>
           <div class="apps-submenu-panel">${subItems}</div>
         </div>
@@ -645,8 +661,7 @@ function buildMenuDropdownHTML(menuKey) {
     <div class="apps-menu-wrapper">
       <button type="button" class="apps-menu-trigger js-menu-toggle" aria-expanded="false">
         <span>${escapeHtml(menu.label)}</span>
-        <span class="menu-demo-tag">${escapeHtml(t('menu_demo_badge'))}</span>
-        <span class="caret">▼</span>
+        <span class="caret">&#9662;</span>
       </button>
       <div class="apps-dropdown" role="menu">
         <div class="apps-dropdown-header">${escapeHtml(t('menu_dropdown_hint'))}</div>
@@ -654,15 +669,6 @@ function buildMenuDropdownHTML(menuKey) {
       </div>
     </div>
   `;
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
 }
 
 function renderCaseStudies() {
@@ -683,45 +689,61 @@ function renderCaseStudies() {
     }).join('');
 
     return `
-      <article class="case-card" data-case-card="${cs.id}">
-        <div class="case-top">
-          <div class="case-meta-row">
-            <span class="case-number">${escapeHtml(cs.number)}</span>
+      <article class="case-entry" data-case-card="${cs.id}">
+        <div class="case-header-grid">
+          <div class="case-aside-col">
+            <div class="case-index-line">
+              <span class="case-idx-num">${escapeHtml(cs.indexNum)}</span>
+              <span class="case-idx-label">${escapeHtml(cs.number)}</span>
+            </div>
             <div class="case-tags">${tagsHTML}</div>
+            <div class="tech-note">
+              <span class="tech-note-label">${escapeHtml(t('label_tech_note'))}</span>
+              <p>${escapeHtml(copy.techNote)}</p>
+            </div>
           </div>
-          <h3 class="case-title">${escapeHtml(copy.title)}</h3>
-          <p class="case-summary">${escapeHtml(copy.summary)}</p>
 
-          <div class="psi-grid">
-            <div class="psi-box">
-              <div class="psi-label problem">● ${escapeHtml(t('label_problem'))}</div>
-              <p>${escapeHtml(copy.problem)}</p>
-            </div>
-            <div class="psi-box">
-              <div class="psi-label system">● ${escapeHtml(t('label_system'))}</div>
-              <p>${escapeHtml(copy.system)}</p>
-            </div>
-            <div class="psi-box">
-              <div class="psi-label impact">● ${escapeHtml(t('label_impact'))}</div>
-              <p>${escapeHtml(copy.impact)}</p>
+          <div class="case-main-col">
+            <h3 class="case-title">${escapeHtml(copy.title)}</h3>
+            <p class="case-summary">${escapeHtml(copy.summary)}</p>
+
+            <div class="case-facts">
+              <div class="case-fact-item">
+                <span class="case-fact-label">${escapeHtml(t('label_problem'))}</span>
+                <p>${escapeHtml(copy.problem)}</p>
+              </div>
+              <div class="case-fact-item">
+                <span class="case-fact-label">${escapeHtml(t('label_system'))}</span>
+                <p>${escapeHtml(copy.system)}</p>
+              </div>
+              <div class="case-fact-item is-impact">
+                <span class="case-fact-label">${escapeHtml(t('label_impact'))}</span>
+                <p>${escapeHtml(copy.impact)}</p>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="case-viewer">
-          <div class="slide-tabs" role="tablist">${tabsHTML}</div>
+          <div class="viewer-top-strip">
+            <div class="slide-tabs" role="tablist">${tabsHTML}</div>
+            <div class="slide-arrows">
+              <button type="button" class="arrow-btn js-slide-step" data-case="${cs.id}" data-dir="-1" aria-label="Previous">&lsaquo;</button>
+              <span class="slide-counter">${idx + 1} / ${cs.slides.length}</span>
+              <button type="button" class="arrow-btn js-slide-step" data-case="${cs.id}" data-dir="1" aria-label="Next">&rsaquo;</button>
+            </div>
+          </div>
 
           <div class="sheet-window">
             <div class="sheet-toolbar">
               <div class="toolbar-left">
-                <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                <span class="sheet-file-pill">PORTOFOLIO_ALEXANDER</span>
+                <span class="sheet-doc-label">PORTOFOLIO_ALEXANDER</span>
                 ${buildMenuDropdownHTML(slide.menuKey)}
               </div>
 
               <div class="toolbar-right">
                 <button type="button" class="toolbar-icon-btn js-open-lightbox" data-case="${cs.id}" data-slide="${idx}">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
                   <span>${escapeHtml(t('btn_zoom'))}</span>
                 </button>
               </div>
@@ -729,23 +751,14 @@ function renderCaseStudies() {
 
             <div class="sheet-stage js-open-lightbox" data-case="${cs.id}" data-slide="${idx}">
               <img src="${assetPath(slide.file)}" alt="${escapeHtml(slideTitle)}" loading="lazy" />
-              <div class="stage-zoom-pill">
-                <span>🔍</span>
-                <span>${escapeHtml(t('stage_zoom_hint'))}</span>
-              </div>
             </div>
           </div>
 
           <div class="slide-caption-bar">
             <p class="slide-caption-text">
-              <strong>${escapeHtml(slideTitle)}:</strong>
+              <strong>${escapeHtml(slideTitle)}</strong>
               ${escapeHtml(slideCaption)}
             </p>
-            <div class="slide-arrows">
-              <button type="button" class="arrow-btn js-slide-step" data-case="${cs.id}" data-dir="-1" aria-label="Previous">‹</button>
-              <span class="slide-counter">${idx + 1} / ${cs.slides.length}</span>
-              <button type="button" class="arrow-btn js-slide-step" data-case="${cs.id}" data-dir="1" aria-label="Next">›</button>
-            </div>
           </div>
         </div>
       </article>
@@ -835,7 +848,7 @@ function updateLightboxContent() {
   const title = currentLang === 'en' ? slide.title_en : slide.title_id;
   const caption = currentLang === 'en' ? slide.caption_en : slide.caption_id;
 
-  if (lbCaseBadge) lbCaseBadge.textContent = `${cs.number} • ${lbState.slideIdx + 1}/${cs.slides.length}`;
+  if (lbCaseBadge) lbCaseBadge.textContent = `${cs.number} · ${lbState.slideIdx + 1}/${cs.slides.length}`;
   if (lbTitle) lbTitle.textContent = title;
   if (lbCaption) lbCaption.textContent = caption;
 
@@ -949,7 +962,7 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // Submenu toggle (mobile & touch friendly)
+  // Submenu toggle (touch & mobile friendly)
   const subToggle = e.target.closest('.js-submenu-toggle');
   if (subToggle) {
     e.stopPropagation();
@@ -1021,7 +1034,7 @@ if (copyEmailBtn) {
   });
 }
 
-// Lightbox controls (null-safe bindings)
+// Lightbox controls (null-safe)
 const lbCloseBtn = document.getElementById('lbClose');
 const lbZoomInBtn = document.getElementById('lbZoomIn');
 const lbZoomOutBtn = document.getElementById('lbZoomOut');
