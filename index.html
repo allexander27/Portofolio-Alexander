@@ -25,9 +25,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
-<body>
+<body class="mode-dramatic">
   <!-- Minimalist Sticky Navigation + Reading Progress Hairline -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
@@ -68,31 +68,31 @@
   <!-- Right-Side Chapter Rail (Desktop Quick Jump & Active Chapter Indicator) -->
   <aside class="chapter-rail" id="chapterRail" aria-label="Chapter Navigation">
     <button type="button" class="rail-item active js-chapter-link" data-target="hero" data-chapter-idx="0">
-      <span class="rail-label" data-i18n="rail_0">00 · Profil</span>
+      <span class="rail-label" data-i18n="rail_0">00 &middot; Profil</span>
       <span class="rail-tick"></span>
     </button>
     <button type="button" class="rail-item js-chapter-link" data-target="case-1" data-chapter-idx="1">
-      <span class="rail-label" data-i18n="rail_1">01 · Audit Stok</span>
+      <span class="rail-label" data-i18n="rail_1">01 &middot; Audit Stok</span>
       <span class="rail-tick"></span>
     </button>
     <button type="button" class="rail-item js-chapter-link" data-target="case-2" data-chapter-idx="2">
-      <span class="rail-label" data-i18n="rail_2">02 · Campaign &amp; Ongkir</span>
+      <span class="rail-label" data-i18n="rail_2">02 &middot; Campaign &amp; Ongkir</span>
       <span class="rail-tick"></span>
     </button>
     <button type="button" class="rail-item js-chapter-link" data-target="case-3" data-chapter-idx="3">
-      <span class="rail-label" data-i18n="rail_3">03 · Actionable Insight</span>
+      <span class="rail-label" data-i18n="rail_3">03 &middot; Actionable Insight</span>
       <span class="rail-tick"></span>
     </button>
     <button type="button" class="rail-item js-chapter-link" data-target="workflow" data-chapter-idx="4">
-      <span class="rail-label" data-i18n="rail_4">04 · Alur Kerja</span>
+      <span class="rail-label" data-i18n="rail_4">04 &middot; Alur Kerja</span>
       <span class="rail-tick"></span>
     </button>
     <button type="button" class="rail-item js-chapter-link" data-target="skills" data-chapter-idx="5">
-      <span class="rail-label" data-i18n="rail_5">05 · Keahlian</span>
+      <span class="rail-label" data-i18n="rail_5">05 &middot; Keahlian</span>
       <span class="rail-tick"></span>
     </button>
     <button type="button" class="rail-item js-chapter-link" data-target="contact" data-chapter-idx="6">
-      <span class="rail-label" data-i18n="rail_6">06 · Kontak</span>
+      <span class="rail-label" data-i18n="rail_6">06 &middot; Kontak</span>
       <span class="rail-tick"></span>
     </button>
   </aside>
@@ -112,18 +112,18 @@
       <div class="chapter-inner">
         <div class="container hero-stage">
           <div class="hero-layout" id="heroLayout">
-            <div class="hero-content reveal-item">
-              <p class="hero-kicker" data-i18n="hero_kicker">00 &mdash; E-COMMERCE SPECIALIST &middot; YOGYAKARTA, ID</p>
+            <div class="hero-content parallax-layer" data-parallax="mid">
+              <p class="hero-kicker reveal-item reveal-delay-1" data-i18n="hero_kicker">00 &mdash; E-COMMERCE SPECIALIST &middot; YOGYAKARTA, ID</p>
 
-              <h1 class="hero-title" data-i18n="hero_title">
+              <h1 class="hero-title reveal-item reveal-delay-2" data-i18n="hero_title">
                 Mengelola 15 toko di 9 cabang dengan sistem kerja buatan sendiri di Google Sheets &amp; Apps Script.
               </h1>
 
-              <p class="hero-subtitle" data-i18n="hero_subtitle">
+              <p class="hero-subtitle reveal-item reveal-delay-2" data-i18n="hero_subtitle">
                 Saya Wolfhardus Alexander Rabu. Selama 4+ tahun menangani Shopee, TikTok Shop, dan Blibli, saya membangun alat bantu internal agar stok gudang tidak selisih dengan etalase, margin promo dan voucher tetap terjaga, dan tim CS punya daftar follow-up pelanggan yang jelas setiap pagi.
               </p>
 
-              <div class="hero-cta">
+              <div class="hero-cta reveal-item reveal-delay-3">
                 <a href="#case-1" class="btn btn-primary js-chapter-link" data-target="case-1">
                   <span data-i18n="hero_cta_cases">Lihat 3 Sistem Utama</span>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -136,13 +136,13 @@
             </div>
 
             <!-- Optional Hero Photo Container (auto-rendered via SITE_CONFIG.heroPhoto in script.js) -->
-            <div class="hero-photo-wrap hidden" id="heroPhotoWrap">
+            <div class="hero-photo-wrap hidden parallax-layer" data-parallax="front" id="heroPhotoWrap">
               <div class="hero-photo-card" id="heroPhotoCard"></div>
             </div>
           </div>
 
           <!-- Editorial Stat Strip -->
-          <div class="stat-strip reveal-item">
+          <div class="stat-strip parallax-layer reveal-item reveal-delay-3" data-parallax="front">
             <div class="stat-item">
               <span class="stat-num">4+ <em data-i18n="metric_1_unit">Tahun</em></span>
               <span class="stat-desc" data-i18n="metric_1_label">Pengalaman sebagai E-Commerce Specialist</span>
@@ -180,7 +180,7 @@
 
       <div class="chapter-inner">
         <div class="container">
-          <div class="chapter-top-note">
+          <div class="chapter-top-note parallax-layer reveal-item reveal-delay-1" data-parallax="mid">
             <span class="section-eyebrow" data-i18n="case_1_eyebrow">01 &mdash; STUDI KASUS SISTEM (1/3)</span>
             <span class="chapter-privacy-tag" data-i18n="cases_dummy_note">Data simulasi (dummy) &middot; Klik menu Apps Script atau klik gambar untuk zoom</span>
           </div>
@@ -200,7 +200,7 @@
 
       <div class="chapter-inner">
         <div class="container">
-          <div class="chapter-top-note">
+          <div class="chapter-top-note parallax-layer reveal-item reveal-delay-1" data-parallax="mid">
             <span class="section-eyebrow" data-i18n="case_2_eyebrow">02 &mdash; STUDI KASUS SISTEM (2/3)</span>
             <span class="chapter-privacy-tag" data-i18n="cases_dummy_note">Data simulasi (dummy) &middot; Klik menu Apps Script atau klik gambar untuk zoom</span>
           </div>
@@ -220,7 +220,7 @@
 
       <div class="chapter-inner">
         <div class="container">
-          <div class="chapter-top-note">
+          <div class="chapter-top-note parallax-layer reveal-item reveal-delay-1" data-parallax="mid">
             <span class="section-eyebrow" data-i18n="case_3_eyebrow">03 &mdash; STUDI KASUS SISTEM (3/3)</span>
             <span class="chapter-privacy-tag" data-i18n="cases_dummy_note">Data simulasi (dummy) &middot; Klik menu Apps Script atau klik gambar untuk zoom</span>
           </div>
@@ -240,7 +240,7 @@
 
       <div class="chapter-inner">
         <div class="container">
-          <div class="section-head-split reveal-item">
+          <div class="section-head-split parallax-layer reveal-item reveal-delay-1" data-parallax="mid">
             <div>
               <p class="section-eyebrow" data-i18n="wf_eyebrow">04 &mdash; EFISIENSI ALUR KERJA</p>
               <h2 class="section-title" data-i18n="wf_title">Menarik data Seller Center langsung ke Google Sheets</h2>
@@ -250,7 +250,7 @@
             </p>
           </div>
 
-          <div class="ledger-grid reveal-item">
+          <div class="ledger-grid parallax-layer reveal-item reveal-delay-2" data-parallax="front">
             <div class="ledger-col ledger-before">
               <div class="ledger-head">
                 <span class="ledger-tag" data-i18n="wf_before_badge">SEBELUM</span>
@@ -326,14 +326,14 @@
 
       <div class="chapter-inner">
         <div class="container">
-          <div class="section-head-split reveal-item">
+          <div class="section-head-split parallax-layer reveal-item reveal-delay-1" data-parallax="mid">
             <div>
               <p class="section-eyebrow" data-i18n="skills_eyebrow">05 &mdash; KOMPETENSI &amp; TOOLS</p>
               <h2 class="section-title" data-i18n="skills_title">Ruang lingkup kerja dan perangkat utama</h2>
             </div>
           </div>
 
-          <div class="skills-ledger reveal-item">
+          <div class="skills-ledger parallax-layer reveal-item reveal-delay-2" data-parallax="front">
             <div class="skill-row">
               <div class="skill-row-index">01</div>
               <div class="skill-row-title">
@@ -397,8 +397,8 @@
 
       <div class="chapter-inner chapter-inner-contact">
         <div class="container contact-stage">
-          <div class="contact-layout reveal-item">
-            <div class="contact-copy">
+          <div class="contact-layout">
+            <div class="contact-copy parallax-layer reveal-item reveal-delay-1" data-parallax="mid">
               <p class="section-eyebrow" data-i18n="contact_eyebrow">06 &mdash; KONTAK</p>
               <h2 class="section-title" data-i18n="contact_title">Terbuka untuk diskusi peran E-Commerce Specialist.</h2>
               <p class="section-aside" data-i18n="contact_desc">
@@ -406,7 +406,7 @@
               </p>
             </div>
 
-            <div class="contact-list">
+            <div class="contact-list parallax-layer reveal-item reveal-delay-2" data-parallax="front">
               <div class="contact-row">
                 <a href="mailto:alexanderrabu27@gmail.com" class="contact-row-link js-email-link">
                   <span class="contact-label" data-i18n="contact_email_label">Email</span>
@@ -485,6 +485,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
