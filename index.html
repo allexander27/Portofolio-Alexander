@@ -12,12 +12,12 @@
   <meta property="og:url" content="https://allexander27.github.io/Portofolio-Alexander/" />
   <meta property="og:title" content="Wolfhardus Alexander Rabu — E-Commerce Specialist" />
   <meta property="og:description" content="4+ tahun mengelola 15 toko marketplace di 9 cabang. Sistem in-house Google Apps Script untuk audit stok, kontrol campaign &amp; voucher, audit ongkir, dan prioritas retensi pelanggan." />
-  <meta property="og:image" content="https://allexander27.github.io/Portofolio-Alexander/assets/LIST%20CAMPAIGN%20DASHBOARD.png" />
-  <meta property="og:image:alt" content="Dashboard Campaign Multi-Cabang — Wolfhardus Alexander Rabu" />
+  <meta property="og:image" content="https://allexander27.github.io/Portofolio-Alexander/assets/hero-cover.jpg" />
+  <meta property="og:image:alt" content="Portofolio Wolfhardus Alexander Rabu — E-Commerce Specialist" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Wolfhardus Alexander Rabu — E-Commerce Specialist" />
   <meta name="twitter:description" content="Portofolio E-Commerce Specialist lintas 9 cabang &amp; 15 marketplace berbasis Google Apps Script." />
-  <meta name="twitter:image" content="https://allexander27.github.io/Portofolio-Alexander/assets/LIST%20CAMPAIGN%20DASHBOARD.png" />
+  <meta name="twitter:image" content="https://allexander27.github.io/Portofolio-Alexander/assets/hero-cover.jpg" />
 
   <!-- SVG Favicon (AR Monogram — Warm Charcoal & Copper) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230d0e0f'/%3E%3Crect x='2' y='2' width='60' height='60' rx='8' fill='none' stroke='%23d4845a' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='25' letter-spacing='-1' fill='%23f3efe8'%3EAR%3C/text%3E%3C/svg%3E" />
@@ -25,13 +25,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
-<body class="mode-dramatic">
-  <!-- Minimalist Sticky Navigation + Reading Progress Hairline -->
+<body class="mode-dramatic is-on-cover">
+  <!-- Minimalist Sticky Navigation (Hidden on Cover, slides in smoothly on scroll) -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#hero" class="brand js-chapter-link" data-target="hero">
+      <a href="#cover" class="brand js-chapter-link" data-target="cover">
         <span class="brand-mark">AR</span>
         <span class="brand-text">
           <strong>Alexander Rabu</strong>
@@ -40,6 +40,7 @@
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="#hero" class="js-chapter-link" data-target="hero" data-nav-group="hero" data-i18n="nav_profile">Profil</a>
         <a href="#case-1" class="js-chapter-link" data-target="case-1" data-nav-group="cases" data-i18n="nav_cases">Studi Kasus</a>
         <a href="#workflow" class="js-chapter-link" data-target="workflow" data-nav-group="workflow" data-i18n="nav_workflow">Alur Kerja</a>
         <a href="#skills" class="js-chapter-link" data-target="skills" data-nav-group="skills" data-i18n="nav_skills">Keahlian</a>
@@ -65,33 +66,37 @@
     </div>
   </header>
 
-  <!-- Right-Side Chapter Rail (Desktop Quick Jump & Active Chapter Indicator) -->
+  <!-- Right-Side Chapter Rail (Hidden on Cover, glides in on scroll) -->
   <aside class="chapter-rail" id="chapterRail" aria-label="Chapter Navigation">
-    <button type="button" class="rail-item active js-chapter-link" data-target="hero" data-chapter-idx="0">
+    <button type="button" class="rail-item active js-chapter-link" data-target="cover" data-chapter-idx="0">
+      <span class="rail-label" data-i18n="rail_cover">Cover</span>
+      <span class="rail-tick"></span>
+    </button>
+    <button type="button" class="rail-item js-chapter-link" data-target="hero" data-chapter-idx="1">
       <span class="rail-label" data-i18n="rail_0">00 &middot; Profil</span>
       <span class="rail-tick"></span>
     </button>
-    <button type="button" class="rail-item js-chapter-link" data-target="case-1" data-chapter-idx="1">
+    <button type="button" class="rail-item js-chapter-link" data-target="case-1" data-chapter-idx="2">
       <span class="rail-label" data-i18n="rail_1">01 &middot; Audit Stok</span>
       <span class="rail-tick"></span>
     </button>
-    <button type="button" class="rail-item js-chapter-link" data-target="case-2" data-chapter-idx="2">
+    <button type="button" class="rail-item js-chapter-link" data-target="case-2" data-chapter-idx="3">
       <span class="rail-label" data-i18n="rail_2">02 &middot; Campaign &amp; Ongkir</span>
       <span class="rail-tick"></span>
     </button>
-    <button type="button" class="rail-item js-chapter-link" data-target="case-3" data-chapter-idx="3">
+    <button type="button" class="rail-item js-chapter-link" data-target="case-3" data-chapter-idx="4">
       <span class="rail-label" data-i18n="rail_3">03 &middot; Actionable Insight</span>
       <span class="rail-tick"></span>
     </button>
-    <button type="button" class="rail-item js-chapter-link" data-target="workflow" data-chapter-idx="4">
+    <button type="button" class="rail-item js-chapter-link" data-target="workflow" data-chapter-idx="5">
       <span class="rail-label" data-i18n="rail_4">04 &middot; Alur Kerja</span>
       <span class="rail-tick"></span>
     </button>
-    <button type="button" class="rail-item js-chapter-link" data-target="skills" data-chapter-idx="5">
+    <button type="button" class="rail-item js-chapter-link" data-target="skills" data-chapter-idx="6">
       <span class="rail-label" data-i18n="rail_5">05 &middot; Keahlian</span>
       <span class="rail-tick"></span>
     </button>
-    <button type="button" class="rail-item js-chapter-link" data-target="contact" data-chapter-idx="6">
+    <button type="button" class="rail-item js-chapter-link" data-target="contact" data-chapter-idx="7">
       <span class="rail-label" data-i18n="rail_6">06 &middot; Kontak</span>
       <span class="rail-tick"></span>
     </button>
@@ -100,9 +105,41 @@
   <!-- Chapter-by-Chapter Stacked Reveal Container -->
   <main class="chapters-stack" id="chaptersStack">
 
-    <!-- CHAPTER 00: HERO -->
+    <!-- OPENING COVER SCREEN (Full Poster — Clean, Zero Navbar Overlap) -->
+    <div class="chapter-anchor" id="cover" aria-hidden="true"></div>
+    <section class="chapter-panel chapter-cover" data-chapter-idx="0" data-anchor="cover" data-nav="cover" style="--z: 5;">
+      <div class="chapter-bg-clip" aria-hidden="true">
+        <div class="chapter-bg chapter-bg-cover"></div>
+        <div class="chapter-scrim chapter-scrim-cover"></div>
+      </div>
+      <div class="chapter-veil" aria-hidden="true"></div>
+
+      <div class="chapter-inner chapter-inner-cover">
+        <figure class="cover-stage">
+          <img
+            src="assets/hero-cover.jpg"
+            alt="Portofolio Wolfhardus Alexander Rabu — E-Commerce Specialist"
+            class="cover-art"
+            loading="eager"
+            decoding="async"
+          />
+        </figure>
+
+        <!-- Transparent click zone over the bottom "SCROLL TO EXPLORE ↓" region -->
+        <a
+          href="#hero"
+          class="cover-explore-zone js-chapter-link"
+          data-target="hero"
+          aria-label="Scroll to explore portfolio"
+        >
+          <span class="sr-only" data-i18n="cover_explore_sr">Lanjut ke Profil &amp; Studi Kasus</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CHAPTER 00: HERO / PROFIL -->
     <div class="chapter-anchor" id="hero" aria-hidden="true"></div>
-    <section class="chapter-panel chapter-hero" data-chapter-idx="0" data-anchor="hero" data-nav="hero" style="--z: 10;">
+    <section class="chapter-panel chapter-hero" data-chapter-idx="1" data-anchor="hero" data-nav="hero" style="--z: 10;">
       <div class="chapter-bg-clip" aria-hidden="true">
         <div class="chapter-bg chapter-bg-hero"></div>
         <div class="chapter-scrim chapter-scrim-hero"></div>
@@ -171,7 +208,7 @@
 
     <!-- CHAPTER 01: CASE STUDY 01 -->
     <div class="chapter-anchor" id="case-1" aria-hidden="true"></div>
-    <section class="chapter-panel chapter-case" data-chapter-idx="1" data-anchor="case-1" data-nav="cases" style="--z: 20;">
+    <section class="chapter-panel chapter-case" data-chapter-idx="2" data-anchor="case-1" data-nav="cases" style="--z: 20;">
       <div class="chapter-bg-clip" aria-hidden="true">
         <div class="chapter-bg chapter-bg-alt-1"></div>
         <div class="chapter-scrim"></div>
@@ -191,7 +228,7 @@
 
     <!-- CHAPTER 02: CASE STUDY 02 -->
     <div class="chapter-anchor" id="case-2" aria-hidden="true"></div>
-    <section class="chapter-panel chapter-case" data-chapter-idx="2" data-anchor="case-2" data-nav="cases" style="--z: 30;">
+    <section class="chapter-panel chapter-case" data-chapter-idx="3" data-anchor="case-2" data-nav="cases" style="--z: 30;">
       <div class="chapter-bg-clip" aria-hidden="true">
         <div class="chapter-bg chapter-bg-alt-2"></div>
         <div class="chapter-scrim"></div>
@@ -211,7 +248,7 @@
 
     <!-- CHAPTER 03: CASE STUDY 03 -->
     <div class="chapter-anchor" id="case-3" aria-hidden="true"></div>
-    <section class="chapter-panel chapter-case" data-chapter-idx="3" data-anchor="case-3" data-nav="cases" style="--z: 40;">
+    <section class="chapter-panel chapter-case" data-chapter-idx="4" data-anchor="case-3" data-nav="cases" style="--z: 40;">
       <div class="chapter-bg-clip" aria-hidden="true">
         <div class="chapter-bg chapter-bg-alt-3"></div>
         <div class="chapter-scrim"></div>
@@ -231,7 +268,7 @@
 
     <!-- CHAPTER 04: WORKFLOW AUTOMATION (BROWSER HELPER) -->
     <div class="chapter-anchor" id="workflow" aria-hidden="true"></div>
-    <section class="chapter-panel chapter-workflow" data-chapter-idx="4" data-anchor="workflow" data-nav="workflow" style="--z: 50;">
+    <section class="chapter-panel chapter-workflow" data-chapter-idx="5" data-anchor="workflow" data-nav="workflow" style="--z: 50;">
       <div class="chapter-bg-clip" aria-hidden="true">
         <div class="chapter-bg chapter-bg-alt-1"></div>
         <div class="chapter-scrim"></div>
@@ -317,7 +354,7 @@
 
     <!-- CHAPTER 05: SKILLS & TOOLS -->
     <div class="chapter-anchor" id="skills" aria-hidden="true"></div>
-    <section class="chapter-panel chapter-skills" data-chapter-idx="5" data-anchor="skills" data-nav="skills" style="--z: 60;">
+    <section class="chapter-panel chapter-skills" data-chapter-idx="6" data-anchor="skills" data-nav="skills" style="--z: 60;">
       <div class="chapter-bg-clip" aria-hidden="true">
         <div class="chapter-bg chapter-bg-alt-2"></div>
         <div class="chapter-scrim"></div>
@@ -388,7 +425,7 @@
 
     <!-- CHAPTER 06: CONTACT & FOOTER -->
     <div class="chapter-anchor" id="contact" aria-hidden="true"></div>
-    <section class="chapter-panel chapter-contact" data-chapter-idx="6" data-anchor="contact" data-nav="contact" style="--z: 70;">
+    <section class="chapter-panel chapter-contact" data-chapter-idx="7" data-anchor="contact" data-nav="contact" style="--z: 70;">
       <div class="chapter-bg-clip" aria-hidden="true">
         <div class="chapter-bg chapter-bg-contact"></div>
         <div class="chapter-scrim chapter-scrim-hero"></div>
@@ -438,7 +475,7 @@
               Catatan Privasi: Seluruh nama toko, kode cabang, nama produk, nomor pesanan, nominal omset, dan identitas pelanggan pada tangkapan layar merupakan data simulasi (dummy) demi menjaga kerahasiaan data perusahaan.
             </p>
             <div class="footer-right">
-              <a href="#hero" class="back-top-link js-chapter-link" data-target="hero" data-i18n="back_top">Kembali ke atas &uarr;</a>
+              <a href="#cover" class="back-top-link js-chapter-link" data-target="cover" data-i18n="back_top">Kembali ke atas &uarr;</a>
               <p class="footer-copy">&copy; <span id="footerYear">2027</span> Wolfhardus Alexander Rabu</p>
             </div>
           </footer>
@@ -485,6 +522,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
