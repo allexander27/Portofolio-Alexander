@@ -1,5 +1,5 @@
 /**
- * Portfolio Interaktif — Wolfhardus Alexander Rabu
+ * Portfolio Interaktif — Wolfhardus Alexander Rabu (E-Commerce Specialist)
  * Pengaturan kontak, CV, foto Hero dinamis, pengalih bahasa (ID | EN),
  * galeri studi kasus, menu Apps Script interaktif, dan lightbox zoom + double-click.
  *
@@ -25,24 +25,24 @@ const SITE_CONFIG = {
    ============================================================================ */
 const TRANSLATIONS = {
   id: {
-    nav_role: 'E-Commerce Operations',
+    nav_role: 'E-Commerce Specialist',
     nav_cases: 'Studi Kasus',
     nav_workflow: 'Otomasi Alur',
     nav_skills: 'Keahlian',
     nav_contact: 'Kontak',
     nav_cv: 'Unduh CV',
 
-    hero_badge: 'E-Commerce Marketing & Operations Specialist',
+    hero_badge: 'E-Commerce Specialist',
     hero_title_1: 'Membangun Sistem Otomasi untuk',
-    hero_title_2: 'Skala Operasional Multi-Cabang & Marketplace.',
+    hero_title_2: 'Skala Pengelolaan Multi-Cabang & Marketplace.',
     hero_subtitle:
-      'Saya Wolfhardus Alexander Rabu. Selama 4+ tahun mengelola operasional e-commerce lintas 9 cabang dan 15 toko marketplace, saya merancang sistem audit stok, kontrol harga campaign & margin voucher, serta dashboard actionable insight berbasis Google Apps Script untuk memangkas kerja manual dan mencegah kebocoran margin.',
+      'Saya Wolfhardus Alexander Rabu. Selama 4+ tahun berkarier sebagai E-Commerce Specialist lintas 9 cabang dan 15 toko marketplace, saya merancang sistem audit stok, kontrol harga campaign & margin voucher, serta dashboard actionable insight berbasis Google Apps Script untuk memangkas kerja manual dan mencegah kebocoran margin.',
     hero_cta_cases: 'Jelajahi Studi Kasus',
     hero_cta_cv: 'Unduh CV (PDF)',
     hero_cta_contact: 'Hubungi Saya',
 
     metric_1_unit: 'Tahun',
-    metric_1_label: 'Pengalaman E-Commerce Operations & Marketing',
+    metric_1_label: 'Pengalaman E-Commerce Specialist & Marketing',
     metric_2_unit: 'Cabang',
     metric_2_label: 'Koordinasi Stok, Harga & Laporan Nasional',
     metric_3_unit: 'Marketplace',
@@ -51,7 +51,7 @@ const TRANSLATIONS = {
     metric_4_label: 'Sistem Otomasi Apps Script & Dashboard Audit',
 
     cases_eyebrow: 'STUDI KASUS SISTEM',
-    cases_title: '3 Sistem Utama Operasional E-Commerce',
+    cases_title: '3 Sistem Utama Pengelolaan E-Commerce',
     cases_desc:
       'Setiap tangkapan layar dilengkapi tombol menu Apps Script interaktif di bagian atas bingkai untuk mendemonstrasikan kontrol 1-klik. Klik gambar mana pun untuk membuka mode zoom layar penuh.',
     guide_menu: 'Klik tombol menu berwarna di toolbar atas gambar untuk mencoba simulasi menu Apps Script.',
@@ -88,17 +88,17 @@ const TRANSLATIONS = {
 
     skills_eyebrow: 'KOMPETENSI & TOOLS',
     skills_title: 'Keahlian Inti E-Commerce & Sistem',
-    skill_1_title: 'Marketplace Operations',
-    skill_1_desc: 'Pengelolaan operasional harian lintas 9 cabang & 15 toko di Shopee, TikTok Shop, dan Blibli secara terstruktur.',
+    skill_1_title: 'Marketplace Management',
+    skill_1_desc: 'Pengelolaan toko harian lintas 9 cabang & 15 toko di Shopee, TikTok Shop, dan Blibli secara terstruktur.',
     skill_2_title: 'Commercial & Margin Governance',
     skill_2_desc: 'Pengawasan struktur harga campaign, evaluasi dampak voucher terhadap margin, serta audit kebocoran ongkir & potongan platform.',
     skill_3_title: 'Automation & Data Systems',
     skill_3_desc: 'Perancangan sistem kerja internal tanpa biaya software tambahan menggunakan ekosistem Google Workspace dan skrip browser.',
 
     contact_eyebrow: 'MARI BERDISKUSI',
-    contact_title: 'Tertarik Membahas Sistem Operasional E-Commerce?',
+    contact_title: 'Tertarik Membahas Sistem & Strategi E-Commerce?',
     contact_desc:
-      'Terbuka untuk peluang peran E-Commerce Operations, Marketplace Specialist, atau Commercial Data Operations. Silakan hubungi melalui email atau LinkedIn, atau unduh CV lengkap saya.',
+      'Terbuka untuk peluang peran E-Commerce Specialist, Marketplace Specialist, atau Commercial Data Specialist. Silakan hubungi melalui email atau LinkedIn, atau unduh CV lengkap saya.',
     contact_email_label: 'Email',
     contact_copy: 'Salin',
     contact_copied: 'Tersalin',
@@ -116,24 +116,24 @@ const TRANSLATIONS = {
     toast_copy_msg: 'Alamat email berhasil disalin ke clipboard.'
   },
   en: {
-    nav_role: 'E-Commerce Operations',
+    nav_role: 'E-Commerce Specialist',
     nav_cases: 'Case Studies',
     nav_workflow: 'Workflow',
     nav_skills: 'Skills',
     nav_contact: 'Contact',
     nav_cv: 'Download CV',
 
-    hero_badge: 'E-Commerce Marketing & Operations Specialist',
+    hero_badge: 'E-Commerce Specialist',
     hero_title_1: 'Building Automation Systems for',
     hero_title_2: 'Multi-Branch & Marketplace Scale.',
     hero_subtitle:
-      'I am Wolfhardus Alexander Rabu. With 4+ years managing e-commerce operations across 9 branches and 15 marketplace stores, I design in-house stock audit systems, campaign & voucher margin controls, and actionable retention dashboards powered by Google Apps Script to cut manual work and protect profitability.',
+      'I am Wolfhardus Alexander Rabu. With 4+ years as an E-Commerce Specialist managing 9 branches and 15 marketplace stores, I design in-house stock audit systems, campaign & voucher margin controls, and actionable retention dashboards powered by Google Apps Script to cut manual work and protect profitability.',
     hero_cta_cases: 'Explore Case Studies',
     hero_cta_cv: 'Download CV (PDF)',
     hero_cta_contact: 'Get in Touch',
 
     metric_1_unit: 'Years',
-    metric_1_label: 'E-Commerce Operations & Marketing Experience',
+    metric_1_label: 'E-Commerce Specialist & Marketing Experience',
     metric_2_unit: 'Branches',
     metric_2_label: 'National Stock, Pricing & Reporting Coordination',
     metric_3_unit: 'Marketplaces',
@@ -142,7 +142,7 @@ const TRANSLATIONS = {
     metric_4_label: 'Google Apps Script Automation & Audit Dashboards',
 
     cases_eyebrow: 'SYSTEM CASE STUDIES',
-    cases_title: '3 Core E-Commerce Operations Systems',
+    cases_title: '3 Core E-Commerce Automation Systems',
     cases_desc:
       'Each screenshot features an interactive Apps Script menu button in the top toolbar to demonstrate 1-click controls. Click any image to open fullscreen zoom mode.',
     guide_menu: 'Click the highlighted menu button in the top toolbar of any viewer to preview the Apps Script dropdown.',
@@ -150,7 +150,7 @@ const TRANSLATIONS = {
 
     label_problem: 'Business Challenge',
     label_system: 'System Built',
-    label_impact: 'Operational Impact',
+    label_impact: 'Business Impact',
     btn_zoom: 'Zoom',
     menu_demo_badge: 'Demo',
     menu_dropdown_hint: 'Apps Script Menu Preview (1-Click)',
@@ -179,17 +179,17 @@ const TRANSLATIONS = {
 
     skills_eyebrow: 'COMPETENCIES & TOOLS',
     skills_title: 'Core E-Commerce & Systems Expertise',
-    skill_1_title: 'Marketplace Operations',
-    skill_1_desc: 'Structured daily operational governance across 9 branches and 15 stores on Shopee, TikTok Shop, and Blibli.',
+    skill_1_title: 'Marketplace Management',
+    skill_1_desc: 'Structured daily store management across 9 branches and 15 stores on Shopee, TikTok Shop, and Blibli.',
     skill_2_title: 'Commercial & Margin Governance',
     skill_2_desc: 'Campaign price supervision, voucher margin impact monitoring, and platform fee / shipping discrepancy auditing.',
     skill_3_title: 'Automation & Data Systems',
     skill_3_desc: 'Designing internal zero-subscription automation pipelines using Google Workspace ecosystems and browser scripting.',
 
     contact_eyebrow: 'LET’S CONNECT',
-    contact_title: 'Interested in Scalable E-Commerce Operations?',
+    contact_title: 'Interested in Scalable E-Commerce Systems?',
     contact_desc:
-      'Open to E-Commerce Operations, Marketplace Specialist, or Commercial Data Operations roles. Reach out via email or LinkedIn, or download my latest CV.',
+      'Open to E-Commerce Specialist, Marketplace Specialist, or Commercial Data Specialist roles. Reach out via email or LinkedIn, or download my latest CV.',
     contact_email_label: 'Email',
     contact_copy: 'Copy',
     contact_copied: 'Copied',
@@ -321,7 +321,7 @@ const CASE_STUDIES = [
       system:
         'Skrip pencocokan SKU otomatis lintas cabang untuk mendeteksi item wajib NOL-KAN MP dan ISI STOK, dipadukan dengan pelacak Pembatalan Kosong (kategori gudang vs vendor) berstatus anti-reset & jadwal otomatis.',
       impact:
-        'Tim operasional langsung menerima daftar aksi harian yang terprioritas (BARU vs BELUM) tanpa cek manual satu per satu, menekan risiko batal ulang dan menjaga skor kesehatan toko.'
+        'Tim langsung menerima daftar aksi harian yang terprioritas (BARU vs BELUM) tanpa cek manual satu per satu, menekan risiko batal ulang dan menjaga skor kesehatan toko.'
     },
     en_copy: {
       title: 'Multi-Branch Stock Audit & Out-of-Stock Cancellation Tracker',
@@ -332,7 +332,7 @@ const CASE_STUDIES = [
       system:
         'Automated cross-branch SKU matching scripts flagging zero-out (NOL-KAN MP) and restock actions, paired with a scheduled Stockout Cancellation Tracker separating warehouse vs. vendor shortages with anti-reset tracking.',
       impact:
-        'Operations teams receive clear daily prioritized checklists (NEW vs. PENDING) with zero manual cross-checking, preventing repeat cancellations and safeguarding store health.'
+        'Teams receive clear daily prioritized checklists (NEW vs. PENDING) with zero manual cross-checking, preventing repeat cancellations and safeguarding store health.'
     },
     slides: [
       {
@@ -374,7 +374,7 @@ const CASE_STUDIES = [
       system:
         'Dashboard kalender campaign lintas cabang dengan validasi harga master otomatis, Radar Anti-Bolong Voucher dengan batas rasio biaya, arsip kunci omset bulanan, dan modul Audit Selisih Ongkir & Potongan >20%.',
       impact:
-        'Seluruh anomali harga campaign, status voucher tiap cabang, dan transaksi tekor/bocor ongkir terdeteksi dalam satu layar operasional sebelum menimbulkan kerugian berulang.'
+        'Seluruh anomali harga campaign, status voucher tiap cabang, dan transaksi tekor/bocor ongkir terdeteksi dalam satu layar kontrol sebelum menimbulkan kerugian berulang.'
     },
     en_copy: {
       title: 'Campaign Control Hub, Voucher Margin Radar & Shipping Audit',
@@ -385,7 +385,7 @@ const CASE_STUDIES = [
       system:
         'Cross-branch campaign calendar dashboard with automated master price validation, Anti-Gap Voucher Radar with cost-ratio guardrails, locked monthly revenue archives, and a Shipping Discrepancy & >20% Fee Auditor.',
       impact:
-        'Price conflicts, branch voucher gaps, and negative-margin orders are surfaced proactively in one operational hub before causing recurring financial leakage.'
+        'Price conflicts, branch voucher gaps, and negative-margin orders are surfaced proactively in one control hub before causing recurring financial leakage.'
     },
     slides: [
       {
@@ -393,8 +393,8 @@ const CASE_STUDIES = [
         menuKey: 'campaign',
         tab_id: 'Dashboard Campaign',
         tab_en: 'Campaign Dashboard',
-        title_id: 'Kalender & Ringkasan Operasional Campaign',
-        title_en: 'Campaign Calendar & Operational Summary',
+        title_id: 'Kalender & Ringkasan Campaign Multi-Cabang',
+        title_en: 'Multi-Branch Campaign Calendar & Summary',
         caption_id:
           'Memantau status aktif 8 cabang, peringatan SKU Master Naik/Belum Potong, perbandingan Omset DB vs GMV Resmi Seller Center, serta navigasi cepat daftar campaign.',
         caption_en:
@@ -469,7 +469,7 @@ const CASE_STUDIES = [
     id_copy: {
       title: 'Dashboard Actionable Insight, Diagnostik Produk & Retensi Pelanggan',
       summary:
-        'Sistem analitik operasional yang mengubah riwayat transaksi mentah menjadi daftar prioritas follow-up pelanggan siap pakai bagi tim CS, lengkap dengan diagnosa akar masalah SKU turun dan scorecard hasil closing.',
+        'Sistem analitik penjualan yang mengubah riwayat transaksi mentah menjadi daftar prioritas follow-up pelanggan siap pakai bagi tim CS, lengkap dengan diagnosa akar masalah SKU turun dan scorecard hasil closing.',
       problem:
         'Data transaksi historis dan penurunan omset SKU sebelumnya hanya berhenti di laporan pasif—tim CS tidak tahu pelanggan mana yang mulai menjauh, kapan jadwal paling tepat menghubungi, dan produk apa yang harus ditawarkan.',
       system:
@@ -480,7 +480,7 @@ const CASE_STUDIES = [
     en_copy: {
       title: 'Actionable Insight Dashboard, Product Diagnostics & Retention System',
       summary:
-        'An operational analytics system converting raw transaction history into prioritized customer follow-up queues for the CS team, paired with SKU drop diagnostics and closing KPI scorecards.',
+        'A sales analytics system converting raw transaction history into prioritized customer follow-up queues for the CS team, paired with SKU drop diagnostics and closing KPI scorecards.',
       problem:
         'Historical sales reports remained passive—teams lacked visibility into which repeat buyers were lapsing, optimal follow-up timing, competitive web pricing hooks, and the true root causes behind declining SKUs.',
       system:
@@ -780,7 +780,7 @@ function applyLanguage(lang) {
 }
 
 /* ============================================================================
-   9. LIGHTBOX FULLSCREEN + ZOOM, DOUBLE-CLICK & PAN
+   9. LIGHTBOX FULLSCREEN + ZOOM, DOUBLE-CLICK & PAN (ANTI-NULL)
    ============================================================================ */
 const lbEl = document.getElementById('lightbox');
 const lbStage = document.getElementById('lbStage');
@@ -791,20 +791,27 @@ const lbCaption = document.getElementById('lbCaption');
 const lbZoomLevel = document.getElementById('lbZoomLevel');
 
 function getOrCreateLightboxImage() {
+  if (!lbCanvas) return null;
   let img = document.getElementById('lbImage');
   if (!img) {
     img = document.createElement('img');
     img.id = 'lbImage';
     img.draggable = false;
+    img.addEventListener('load', () => {
+      if (lbState.open && lbState.zoom > 1) {
+        applyLightboxZoom(lbState.zoom);
+      }
+    });
     lbCanvas.appendChild(img);
   }
   return img;
 }
 
 function openLightbox(caseId, slideIdx) {
+  if (!lbEl || !lbStage || !lbCanvas) return;
   lbState.open = true;
   lbState.caseId = caseId;
-  lbState.slideIdx = slideIdx;
+  lbState.slideIdx = Number.isNaN(slideIdx) ? 0 : slideIdx;
   lbState.zoom = 1;
   updateLightboxContent();
   lbEl.classList.add('open');
@@ -813,27 +820,30 @@ function openLightbox(caseId, slideIdx) {
 }
 
 function closeLightbox() {
+  if (!lbEl) return;
   lbState.open = false;
   lbEl.classList.remove('open');
   lbEl.setAttribute('aria-hidden', 'true');
-  lbCanvas.innerHTML = '';
+  if (lbCanvas) lbCanvas.innerHTML = '';
   document.body.style.overflow = '';
 }
 
 function updateLightboxContent() {
   const cs = CASE_STUDIES.find(c => c.id === lbState.caseId);
   if (!cs) return;
-  const slide = cs.slides[lbState.slideIdx];
+  const slide = cs.slides[lbState.slideIdx] || cs.slides[0];
   const title = currentLang === 'en' ? slide.title_en : slide.title_id;
   const caption = currentLang === 'en' ? slide.caption_en : slide.caption_id;
 
-  lbCaseBadge.textContent = `${cs.number} • ${lbState.slideIdx + 1}/${cs.slides.length}`;
-  lbTitle.textContent = title;
-  lbCaption.textContent = caption;
+  if (lbCaseBadge) lbCaseBadge.textContent = `${cs.number} • ${lbState.slideIdx + 1}/${cs.slides.length}`;
+  if (lbTitle) lbTitle.textContent = title;
+  if (lbCaption) lbCaption.textContent = caption;
 
   const img = getOrCreateLightboxImage();
-  img.src = assetPath(slide.file);
-  img.alt = title;
+  if (img) {
+    img.src = assetPath(slide.file);
+    img.alt = title;
+  }
   applyLightboxZoom(1);
 }
 
@@ -841,9 +851,9 @@ function applyLightboxZoom(newZoom) {
   const img = document.getElementById('lbImage');
   const clamped = Math.min(3.0, Math.max(1, Math.round(newZoom * 100) / 100));
   lbState.zoom = clamped;
-  lbZoomLevel.textContent = `${Math.round(clamped * 100)}%`;
+  if (lbZoomLevel) lbZoomLevel.textContent = `${Math.round(clamped * 100)}%`;
 
-  if (!img) return;
+  if (!img || !lbStage) return;
   if (clamped > 1) {
     lbStage.classList.add('is-zoomed');
     const baseWidth = Math.max(img.naturalWidth || 1366, lbStage.clientWidth - 80);
@@ -871,7 +881,7 @@ function showToast(title, message) {
   const toastEl = document.getElementById('toast');
   const titleEl = document.getElementById('toastTitle');
   const msgEl = document.getElementById('toastMessage');
-  if (!toastEl) return;
+  if (!toastEl || !titleEl || !msgEl) return;
 
   titleEl.textContent = title;
   msgEl.textContent = message;
@@ -963,9 +973,10 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // Open Lightbox
+  // Open Lightbox (works for both Perbesar button and clicking image area)
   const openLbBtn = e.target.closest('.js-open-lightbox');
   if (openLbBtn) {
+    e.stopPropagation();
     closeAllMenus();
     openLightbox(openLbBtn.dataset.case, parseInt(openLbBtn.dataset.slide, 10));
     return;
@@ -1010,51 +1021,62 @@ if (copyEmailBtn) {
   });
 }
 
-// Lightbox controls
-document.getElementById('lbClose').addEventListener('click', closeLightbox);
-document.getElementById('lbZoomIn').addEventListener('click', () => applyLightboxZoom(lbState.zoom + 0.4));
-document.getElementById('lbZoomOut').addEventListener('click', () => applyLightboxZoom(lbState.zoom - 0.4));
-document.getElementById('lbZoomReset').addEventListener('click', () => applyLightboxZoom(1));
-document.getElementById('lbPrev').addEventListener('click', () => stepLightbox(-1));
-document.getElementById('lbNext').addEventListener('click', () => stepLightbox(1));
+// Lightbox controls (null-safe bindings)
+const lbCloseBtn = document.getElementById('lbClose');
+const lbZoomInBtn = document.getElementById('lbZoomIn');
+const lbZoomOutBtn = document.getElementById('lbZoomOut');
+const lbZoomResetBtn = document.getElementById('lbZoomReset');
+const lbPrevBtn = document.getElementById('lbPrev');
+const lbNextBtn = document.getElementById('lbNext');
+
+if (lbCloseBtn) lbCloseBtn.addEventListener('click', closeLightbox);
+if (lbZoomInBtn) lbZoomInBtn.addEventListener('click', () => applyLightboxZoom(lbState.zoom + 0.4));
+if (lbZoomOutBtn) lbZoomOutBtn.addEventListener('click', () => applyLightboxZoom(lbState.zoom - 0.4));
+if (lbZoomResetBtn) lbZoomResetBtn.addEventListener('click', () => applyLightboxZoom(1));
+if (lbPrevBtn) lbPrevBtn.addEventListener('click', () => stepLightbox(-1));
+if (lbNextBtn) lbNextBtn.addEventListener('click', () => stepLightbox(1));
 
 // Double-click image in lightbox to toggle Fit Screen (100%) <-> Zoom (180%)
-lbCanvas.addEventListener('dblclick', e => {
-  if (e.target && e.target.id === 'lbImage') {
-    applyLightboxZoom(lbState.zoom > 1 ? 1 : 1.8);
-  }
-});
+if (lbCanvas) {
+  lbCanvas.addEventListener('dblclick', e => {
+    if (e.target && e.target.id === 'lbImage') {
+      applyLightboxZoom(lbState.zoom > 1 ? 1 : 1.8);
+    }
+  });
+}
 
 // Click backdrop to close lightbox (only when not zoomed/dragging)
-lbStage.addEventListener('click', e => {
-  if (e.target === lbStage && lbState.zoom === 1) {
-    closeLightbox();
-  }
-});
+if (lbStage) {
+  lbStage.addEventListener('click', e => {
+    if (e.target === lbStage && lbState.zoom === 1) {
+      closeLightbox();
+    }
+  });
 
-// Drag-to-pan inside zoomed lightbox
-lbStage.addEventListener('mousedown', e => {
-  if (lbState.zoom <= 1) return;
-  lbState.dragging = true;
-  lbStage.classList.add('dragging');
-  lbState.startX = e.pageX - lbStage.offsetLeft;
-  lbState.startY = e.pageY - lbStage.offsetTop;
-  lbState.scrollLeft = lbStage.scrollLeft;
-  lbState.scrollTop = lbStage.scrollTop;
-});
+  // Drag-to-pan inside zoomed lightbox
+  lbStage.addEventListener('mousedown', e => {
+    if (lbState.zoom <= 1) return;
+    lbState.dragging = true;
+    lbStage.classList.add('dragging');
+    lbState.startX = e.pageX - lbStage.offsetLeft;
+    lbState.startY = e.pageY - lbStage.offsetTop;
+    lbState.scrollLeft = lbStage.scrollLeft;
+    lbState.scrollTop = lbStage.scrollTop;
+  });
+
+  lbStage.addEventListener('mousemove', e => {
+    if (!lbState.dragging) return;
+    e.preventDefault();
+    const x = e.pageX - lbStage.offsetLeft;
+    const y = e.pageY - lbStage.offsetTop;
+    lbStage.scrollLeft = lbState.scrollLeft - (x - lbState.startX);
+    lbStage.scrollTop = lbState.scrollTop - (y - lbState.startY);
+  });
+}
 
 window.addEventListener('mouseup', () => {
   lbState.dragging = false;
-  lbStage.classList.remove('dragging');
-});
-
-lbStage.addEventListener('mousemove', e => {
-  if (!lbState.dragging) return;
-  e.preventDefault();
-  const x = e.pageX - lbStage.offsetLeft;
-  const y = e.pageY - lbStage.offsetTop;
-  lbStage.scrollLeft = lbState.scrollLeft - (x - lbState.startX);
-  lbStage.scrollTop = lbState.scrollTop - (y - lbState.startY);
+  if (lbStage) lbStage.classList.remove('dragging');
 });
 
 // Keyboard shortcuts for lightbox
