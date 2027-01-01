@@ -1,7 +1,7 @@
 /**
  * Portfolio Interaktif — Wolfhardus Alexander Rabu (E-Commerce Specialist)
- * Pengaturan kontak, CV, foto Hero dinamis, pengalih bahasa (ID | EN),
- * galeri studi kasus, menu Apps Script interaktif, dan lightbox zoom + double-click.
+ * Chapter-by-Chapter Stacked Reveal + Parallax Halus (60fps),
+ * pengalih bahasa (ID | EN), menu Apps Script interaktif, dan lightbox zoom.
  *
  * // @author Alex & Gemini 4 Neon / Deeper Analysis, High
  */
@@ -21,7 +21,7 @@ const SITE_CONFIG = {
 };
 
 /* ============================================================================
-   2. KAMUS BAHASA (ID & EN) — Gaya Praktisi Lugas (Non-Template)
+   2. KAMUS BAHASA (ID & EN)
    ============================================================================ */
 const TRANSLATIONS = {
   id: {
@@ -32,7 +32,15 @@ const TRANSLATIONS = {
     nav_contact: 'Kontak',
     nav_cv: 'Unduh CV',
 
-    hero_kicker: 'E-COMMERCE SPECIALIST — YOGYAKARTA, ID',
+    rail_0: '00 · Profil',
+    rail_1: '01 · Audit Stok',
+    rail_2: '02 · Campaign & Ongkir',
+    rail_3: '03 · Actionable Insight',
+    rail_4: '04 · Alur Kerja',
+    rail_5: '05 · Keahlian',
+    rail_6: '06 · Kontak',
+
+    hero_kicker: '00 — E-COMMERCE SPECIALIST · YOGYAKARTA, ID',
     hero_title:
       'Mengelola 15 toko di 9 cabang dengan sistem kerja buatan sendiri di Google Sheets & Apps Script.',
     hero_subtitle:
@@ -40,6 +48,7 @@ const TRANSLATIONS = {
     hero_cta_cases: 'Lihat 3 Sistem Utama',
     hero_cta_cv: 'Unduh CV (PDF)',
     hero_cta_contact: 'Kontak',
+    scroll_cue: 'Scroll ke bawah untuk membuka studi kasus',
 
     metric_1_unit: 'Tahun',
     metric_1_label: 'Pengalaman sebagai E-Commerce Specialist',
@@ -49,10 +58,10 @@ const TRANSLATIONS = {
     metric_3_label: 'Shopee, TikTok Shop, Blibli & multi-channel',
     metric_4_label: 'Dibangun penuh di Google Workspace tanpa biaya SaaS',
 
-    cases_eyebrow: '01 — STUDI KASUS SISTEM',
-    cases_title: 'Tiga alat kerja yang saya bangun untuk operasional harian',
-    cases_desc:
-      'Seluruh angka dan nama toko disanitasi memakai data dummy. Klik tombol menu di baris atas setiap pratinjau untuk melihat struktur perintah 1-klik aslinya, atau klik gambar untuk membuka mode zoom.',
+    case_1_eyebrow: '01 — STUDI KASUS SISTEM (1/3)',
+    case_2_eyebrow: '02 — STUDI KASUS SISTEM (2/3)',
+    case_3_eyebrow: '03 — STUDI KASUS SISTEM (3/3)',
+    cases_dummy_note: 'Data simulasi (dummy) · Klik menu Apps Script atau klik gambar untuk zoom',
 
     label_problem: 'Masalah di Lapangan',
     label_system: 'Yang Dibangun',
@@ -61,7 +70,7 @@ const TRANSLATIONS = {
     btn_zoom: 'Perbesar',
     menu_dropdown_hint: 'Menu Kustom Apps Script (1-Klik)',
 
-    wf_eyebrow: '02 — EFISIENSI ALUR KERJA',
+    wf_eyebrow: '04 — EFISIENSI ALUR KERJA',
     wf_title: 'Menarik data Seller Center langsung ke Google Sheets',
     wf_desc:
       'Selain Apps Script di dalam spreadsheet, saya memakai skrip pembantu di browser untuk membaca data kampanye, voucher, dan GMV resmi dari 15 toko tanpa ekspor-impor CSV berulang.',
@@ -82,7 +91,7 @@ const TRANSLATIONS = {
     wf_a3_t: 'Daftar kerja harian langsung siap eksekusi',
     wf_a3_d: 'Anomali stok kosong, harga promo bentrok, dan antrean follow-up pelanggan muncul otomatis setiap pagi sebelum berdampak ke performa toko.',
 
-    skills_eyebrow: '03 — KOMPETENSI & TOOLS',
+    skills_eyebrow: '05 — KOMPETENSI & TOOLS',
     skills_title: 'Ruang lingkup kerja dan perangkat utama',
     skill_1_title: 'Marketplace Management',
     skill_1_desc: 'Pengelolaan katalog, ketersediaan stok, dan pencegahan pembatalan lintas 9 cabang & 15 toko di Shopee, TikTok Shop, dan Blibli.',
@@ -91,7 +100,7 @@ const TRANSLATIONS = {
     skill_3_title: 'Automation & Data Systems',
     skill_3_desc: 'Merancang arsitektur spreadsheet, otomasi laporan berkala, dan skrip ekstraksi data yang dipakai langsung oleh tim cabang dan CS.',
 
-    contact_eyebrow: '04 — KONTAK',
+    contact_eyebrow: '06 — KONTAK',
     contact_title: 'Terbuka untuk diskusi peran E-Commerce Specialist.',
     contact_desc:
       'Jika tim Anda sedang membutuhkan E-Commerce Specialist, Marketplace Specialist, atau Commercial Data Specialist yang terbiasa merapikan sistem kerja multi-toko, silakan hubungi saya langsung.',
@@ -100,6 +109,7 @@ const TRANSLATIONS = {
     contact_copied: 'Tersalin',
     contact_cv_label: 'Curriculum Vitae',
     contact_cv_action: 'Unduh CV Terbaru (PDF)',
+    back_top: 'Kembali ke atas ↑',
 
     footer_disclaimer:
       'Catatan Privasi: Seluruh nama toko, kode cabang, nama produk, nomor pesanan, nominal omset, dan identitas pelanggan pada tangkapan layar merupakan data simulasi (dummy) demi menjaga kerahasiaan data perusahaan.',
@@ -119,7 +129,15 @@ const TRANSLATIONS = {
     nav_contact: 'Contact',
     nav_cv: 'Download CV',
 
-    hero_kicker: 'E-COMMERCE SPECIALIST — YOGYAKARTA, ID',
+    rail_0: '00 · Profile',
+    rail_1: '01 · Stock Audit',
+    rail_2: '02 · Campaign & Shipping',
+    rail_3: '03 · Actionable Insight',
+    rail_4: '04 · Workflow',
+    rail_5: '05 · Skills',
+    rail_6: '06 · Contact',
+
+    hero_kicker: '00 — E-COMMERCE SPECIALIST · YOGYAKARTA, ID',
     hero_title:
       'Managing 15 stores across 9 branches with in-house tools built in Google Sheets & Apps Script.',
     hero_subtitle:
@@ -127,6 +145,7 @@ const TRANSLATIONS = {
     hero_cta_cases: 'View 3 Core Systems',
     hero_cta_cv: 'Download CV (PDF)',
     hero_cta_contact: 'Contact',
+    scroll_cue: 'Scroll down to open each chapter',
 
     metric_1_unit: 'Years',
     metric_1_label: 'Hands-on experience as an E-Commerce Specialist',
@@ -136,10 +155,10 @@ const TRANSLATIONS = {
     metric_3_label: 'Shopee, TikTok Shop, Blibli & multi-channel',
     metric_4_label: 'Built entirely inside Google Workspace with zero SaaS cost',
 
-    cases_eyebrow: '01 — SYSTEM CASE STUDIES',
-    cases_title: 'Three internal tools built for daily multi-store work',
-    cases_desc:
-      'All store names and figures are anonymized with dummy data. Click the custom menu button in each viewer toolbar to inspect the real 1-click commands, or click any screenshot to zoom.',
+    case_1_eyebrow: '01 — SYSTEM CASE STUDY (1/3)',
+    case_2_eyebrow: '02 — SYSTEM CASE STUDY (2/3)',
+    case_3_eyebrow: '03 — SYSTEM CASE STUDY (3/3)',
+    cases_dummy_note: 'Anonymized dummy data · Click the Apps Script menu or click image to zoom',
 
     label_problem: 'On-the-Ground Issue',
     label_system: 'What I Built',
@@ -148,7 +167,7 @@ const TRANSLATIONS = {
     btn_zoom: 'Zoom',
     menu_dropdown_hint: 'Apps Script Custom Menu (1-Click)',
 
-    wf_eyebrow: '02 — WORKFLOW EFFICIENCY',
+    wf_eyebrow: '04 — WORKFLOW EFFICIENCY',
     wf_title: 'Pulling Seller Center data straight into Google Sheets',
     wf_desc:
       'Beyond spreadsheet scripts, I use browser helper scripts to capture campaign stats, active vouchers, and official GMV across 15 stores without repetitive CSV downloads.',
@@ -169,7 +188,7 @@ const TRANSLATIONS = {
     wf_a3_t: 'Daily action list ready every morning',
     wf_a3_d: 'Zero-stock alerts, price-conflict promos, and prioritized customer follow-ups surface automatically before hurting store performance.',
 
-    skills_eyebrow: '03 — SKILLS & TOOLING',
+    skills_eyebrow: '05 — SKILLS & TOOLING',
     skills_title: 'Core responsibilities and everyday stack',
     skill_1_title: 'Marketplace Management',
     skill_1_desc: 'Catalog governance, inventory synchronization, and stockout cancellation prevention across 9 branches and 15 stores on Shopee, TikTok Shop, and Blibli.',
@@ -178,7 +197,7 @@ const TRANSLATIONS = {
     skill_3_title: 'Automation & Data Systems',
     skill_3_desc: 'Designing spreadsheet architectures, scheduled reporting triggers, and browser data capture scripts used daily by branch and CS teams.',
 
-    contact_eyebrow: '04 — CONTACT',
+    contact_eyebrow: '06 — CONTACT',
     contact_title: 'Open to E-Commerce Specialist roles.',
     contact_desc:
       'If your team is looking for an E-Commerce Specialist, Marketplace Specialist, or Commercial Data Specialist who builds clean multi-store workflows, feel free to reach out.',
@@ -187,6 +206,7 @@ const TRANSLATIONS = {
     contact_copied: 'Copied',
     contact_cv_label: 'Curriculum Vitae',
     contact_cv_action: 'Download Latest CV (PDF)',
+    back_top: 'Back to top ↑',
 
     footer_disclaimer:
       'Privacy Notice: All store names, branch codes, product names, order IDs, revenue figures, and customer details shown in screenshots are anonymized simulation (dummy) data.',
@@ -201,7 +221,7 @@ const TRANSLATIONS = {
 };
 
 /* ============================================================================
-   3. STRUKTUR MENU APPS SCRIPT INTERAKTIF (SESUAI MENU ASLI GOOGLE SHEETS)
+   3. STRUKTUR MENU APPS SCRIPT INTERAKTIF
    ============================================================================ */
 const BRANCH_SUBMENU = [
   '1. CABANG A', '2. CABANG B', '3. CABANG C', '4. CABANG D',
@@ -623,7 +643,7 @@ function applySiteConfig() {
 }
 
 /* ============================================================================
-   7. RENDER STUDI KASUS (EDITORIAL ASIMETRIS) & MENU APPS SCRIPT
+   7. RENDER STUDI KASUS PER BAB (ISOLATED MOUNT) & MENU APPS SCRIPT
    ============================================================================ */
 function buildMenuDropdownHTML(menuKey) {
   const menu = APPS_MENUS[menuKey];
@@ -671,103 +691,295 @@ function buildMenuDropdownHTML(menuKey) {
   `;
 }
 
-function renderCaseStudies() {
-  const container = document.getElementById('caseStudiesContainer');
-  if (!container) return;
+function buildCaseStudyHTML(cs) {
+  const copy = currentLang === 'en' ? cs.en_copy : cs.id_copy;
+  const idx = activeSlideIndex[cs.id] || 0;
+  const slide = cs.slides[idx];
+  const slideTitle = currentLang === 'en' ? slide.title_en : slide.title_id;
+  const slideCaption = currentLang === 'en' ? slide.caption_en : slide.caption_id;
 
-  container.innerHTML = CASE_STUDIES.map(cs => {
-    const copy = currentLang === 'en' ? cs.en_copy : cs.id_copy;
-    const idx = activeSlideIndex[cs.id] || 0;
-    const slide = cs.slides[idx];
-    const slideTitle = currentLang === 'en' ? slide.title_en : slide.title_id;
-    const slideCaption = currentLang === 'en' ? slide.caption_en : slide.caption_id;
-
-    const tagsHTML = cs.tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join('');
-    const tabsHTML = cs.slides.map((s, sIdx) => {
-      const label = currentLang === 'en' ? s.tab_en : s.tab_id;
-      return `<button type="button" class="slide-tab ${sIdx === idx ? 'active' : ''}" data-case="${cs.id}" data-slide="${sIdx}">${escapeHtml(label)}</button>`;
-    }).join('');
-
-    return `
-      <article class="case-entry" data-case-card="${cs.id}">
-        <div class="case-header-grid">
-          <div class="case-aside-col">
-            <div class="case-index-line">
-              <span class="case-idx-num">${escapeHtml(cs.indexNum)}</span>
-              <span class="case-idx-label">${escapeHtml(cs.number)}</span>
-            </div>
-            <div class="case-tags">${tagsHTML}</div>
-            <div class="tech-note">
-              <span class="tech-note-label">${escapeHtml(t('label_tech_note'))}</span>
-              <p>${escapeHtml(copy.techNote)}</p>
-            </div>
-          </div>
-
-          <div class="case-main-col">
-            <h3 class="case-title">${escapeHtml(copy.title)}</h3>
-            <p class="case-summary">${escapeHtml(copy.summary)}</p>
-
-            <div class="case-facts">
-              <div class="case-fact-item">
-                <span class="case-fact-label">${escapeHtml(t('label_problem'))}</span>
-                <p>${escapeHtml(copy.problem)}</p>
-              </div>
-              <div class="case-fact-item">
-                <span class="case-fact-label">${escapeHtml(t('label_system'))}</span>
-                <p>${escapeHtml(copy.system)}</p>
-              </div>
-              <div class="case-fact-item is-impact">
-                <span class="case-fact-label">${escapeHtml(t('label_impact'))}</span>
-                <p>${escapeHtml(copy.impact)}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="case-viewer">
-          <div class="viewer-top-strip">
-            <div class="slide-tabs" role="tablist">${tabsHTML}</div>
-            <div class="slide-arrows">
-              <button type="button" class="arrow-btn js-slide-step" data-case="${cs.id}" data-dir="-1" aria-label="Previous">&lsaquo;</button>
-              <span class="slide-counter">${idx + 1} / ${cs.slides.length}</span>
-              <button type="button" class="arrow-btn js-slide-step" data-case="${cs.id}" data-dir="1" aria-label="Next">&rsaquo;</button>
-            </div>
-          </div>
-
-          <div class="sheet-window">
-            <div class="sheet-toolbar">
-              <div class="toolbar-left">
-                <span class="sheet-doc-label">PORTOFOLIO_ALEXANDER</span>
-                ${buildMenuDropdownHTML(slide.menuKey)}
-              </div>
-
-              <div class="toolbar-right">
-                <button type="button" class="toolbar-icon-btn js-open-lightbox" data-case="${cs.id}" data-slide="${idx}">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-                  <span>${escapeHtml(t('btn_zoom'))}</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="sheet-stage js-open-lightbox" data-case="${cs.id}" data-slide="${idx}">
-              <img src="${assetPath(slide.file)}" alt="${escapeHtml(slideTitle)}" loading="lazy" />
-            </div>
-          </div>
-
-          <div class="slide-caption-bar">
-            <p class="slide-caption-text">
-              <strong>${escapeHtml(slideTitle)}</strong>
-              ${escapeHtml(slideCaption)}
-            </p>
-          </div>
-        </div>
-      </article>
-    `;
+  const tagsHTML = cs.tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join('');
+  const tabsHTML = cs.slides.map((s, sIdx) => {
+    const label = currentLang === 'en' ? s.tab_en : s.tab_id;
+    return `<button type="button" class="slide-tab ${sIdx === idx ? 'active' : ''}" data-case="${cs.id}" data-slide="${sIdx}">${escapeHtml(label)}</button>`;
   }).join('');
+
+  return `
+    <article class="case-entry" data-case-card="${cs.id}">
+      <div class="case-header-grid">
+        <div class="case-aside-col">
+          <div class="case-index-line">
+            <span class="case-idx-num">${escapeHtml(cs.indexNum)}</span>
+            <span class="case-idx-label">${escapeHtml(cs.number)}</span>
+          </div>
+          <div class="case-tags">${tagsHTML}</div>
+          <div class="tech-note">
+            <span class="tech-note-label">${escapeHtml(t('label_tech_note'))}</span>
+            <p>${escapeHtml(copy.techNote)}</p>
+          </div>
+        </div>
+
+        <div class="case-main-col">
+          <h2 class="case-title">${escapeHtml(copy.title)}</h2>
+          <p class="case-summary">${escapeHtml(copy.summary)}</p>
+
+          <div class="case-facts">
+            <div class="case-fact-item">
+              <span class="case-fact-label">${escapeHtml(t('label_problem'))}</span>
+              <p>${escapeHtml(copy.problem)}</p>
+            </div>
+            <div class="case-fact-item">
+              <span class="case-fact-label">${escapeHtml(t('label_system'))}</span>
+              <p>${escapeHtml(copy.system)}</p>
+            </div>
+            <div class="case-fact-item is-impact">
+              <span class="case-fact-label">${escapeHtml(t('label_impact'))}</span>
+              <p>${escapeHtml(copy.impact)}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-viewer">
+        <div class="viewer-top-strip">
+          <div class="slide-tabs" role="tablist">${tabsHTML}</div>
+          <div class="slide-arrows">
+            <button type="button" class="arrow-btn js-slide-step" data-case="${cs.id}" data-dir="-1" aria-label="Previous">&lsaquo;</button>
+            <span class="slide-counter">${idx + 1} / ${cs.slides.length}</span>
+            <button type="button" class="arrow-btn js-slide-step" data-case="${cs.id}" data-dir="1" aria-label="Next">&rsaquo;</button>
+          </div>
+        </div>
+
+        <div class="sheet-window">
+          <div class="sheet-toolbar">
+            <div class="toolbar-left">
+              <span class="sheet-doc-label">PORTOFOLIO_ALEXANDER</span>
+              ${buildMenuDropdownHTML(slide.menuKey)}
+            </div>
+
+            <div class="toolbar-right">
+              <button type="button" class="toolbar-icon-btn js-open-lightbox" data-case="${cs.id}" data-slide="${idx}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                <span>${escapeHtml(t('btn_zoom'))}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sheet-stage js-open-lightbox" data-case="${cs.id}" data-slide="${idx}">
+            <img src="${assetPath(slide.file)}" alt="${escapeHtml(slideTitle)}" loading="eager" />
+          </div>
+        </div>
+
+        <div class="slide-caption-bar">
+          <p class="slide-caption-text">
+            <strong>${escapeHtml(slideTitle)}</strong>
+            ${escapeHtml(slideCaption)}
+          </p>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderSingleCaseStudy(caseId) {
+  const cs = CASE_STUDIES.find(c => c.id === caseId);
+  const mount = document.getElementById(`mount-${caseId}`);
+  if (!cs || !mount) return;
+  mount.innerHTML = buildCaseStudyHTML(cs);
+
+  const img = mount.querySelector('.sheet-stage img');
+  if (img) {
+    img.addEventListener('load', scheduleStickyRecalc, { once: true });
+  }
+  scheduleStickyRecalc();
+}
+
+function renderAllCaseStudies() {
+  CASE_STUDIES.forEach(cs => renderSingleCaseStudy(cs.id));
 }
 
 /* ============================================================================
-   8. PENGALIH BAHASA (ID | EN)
+   8. MESIN CHAPTER STACKED REVEAL & PARALLAX HALUS (60FPS)
+   ============================================================================ */
+const chapterPanels = Array.from(document.querySelectorAll('.chapter-panel'));
+const railItems = Array.from(document.querySelectorAll('.rail-item'));
+const navGroupLinks = Array.from(document.querySelectorAll('.nav-links a[data-nav-group]'));
+const scrollProgressBar = document.getElementById('scrollProgressBar');
+const scrollCue = document.getElementById('scrollCue');
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let scrollTicking = false;
+let recalcTimer = null;
+
+function isStackedModeActive() {
+  return window.innerWidth > 900 && !prefersReducedMotion.matches;
+}
+
+/**
+ * Smart Sticky Offset:
+ * - Jika tinggi bab <= tinggi layar: menempel di top: 0px.
+ * - Jika tinggi bab > tinggi layar (misal Studi Kasus dengan tabel besar):
+ *   menempel di (vh - panelHeight) sehingga pengguna bisa membaca sampai
+ *   bagian bawah tabel sebelum bab berikutnya naik menimpa.
+ */
+function updateStickyOffsets() {
+  if (!isStackedModeActive()) {
+    chapterPanels.forEach(panel => {
+      panel.style.top = '';
+      const inner = panel.querySelector('.chapter-inner');
+      const veil = panel.querySelector('.chapter-veil');
+      const bg = panel.querySelector('.chapter-bg');
+      if (inner) inner.style.transform = '';
+      if (veil) veil.style.opacity = '0';
+      if (bg) bg.style.transform = '';
+    });
+    return;
+  }
+
+  const vh = window.innerHeight;
+  chapterPanels.forEach(panel => {
+    const panelH = panel.offsetHeight;
+    const stickyTop = panelH > vh ? Math.round(vh - panelH) : 0;
+    panel.style.top = `${stickyTop}px`;
+  });
+
+  updateScrollEffects();
+}
+
+function scheduleStickyRecalc() {
+  clearTimeout(recalcTimer);
+  recalcTimer = setTimeout(() => {
+    requestAnimationFrame(updateStickyOffsets);
+  }, 40);
+}
+
+/**
+ * Menghitung efek Halus & Profesional pada setiap frame scroll:
+ * 1. Progress bar tipis di bawah navbar.
+ * 2. Bab yang mulai ditutup oleh bab berikutnya mundur tipis (scale 1 -> 0.968)
+ *    dan meredup lembut (veil 0 -> 0.42). Saat aktif dibaca, transform = '' (100% tajam).
+ * 3. Latar bg-ambient.jpg di setiap bab bergeser parallax lembut.
+ * 4. Menyalakan indikator bab aktif di Chapter Rail & Navbar.
+ */
+function updateScrollEffects() {
+  scrollTicking = false;
+  const scrollY = window.scrollY;
+  const vh = window.innerHeight;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+
+  if (scrollProgressBar) {
+    const pct = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100));
+    scrollProgressBar.style.width = `${pct.toFixed(2)}%`;
+  }
+
+  if (scrollCue) {
+    scrollCue.classList.toggle('is-hidden', scrollY > 70);
+  }
+
+  // Determine active chapter from non-sticky anchors
+  let activeIdx = 0;
+  const probeY = scrollY + vh * 0.35;
+  chapterPanels.forEach((panel, idx) => {
+    const anchorId = panel.dataset.anchor;
+    const anchorEl = anchorId ? document.getElementById(anchorId) : panel;
+    const topPos = anchorEl ? anchorEl.offsetTop : panel.offsetTop;
+    if (topPos <= probeY) {
+      activeIdx = idx;
+    }
+  });
+
+  railItems.forEach((item, idx) => {
+    item.classList.toggle('active', idx === activeIdx);
+  });
+
+  const activeNavGroup = chapterPanels[activeIdx] ? chapterPanels[activeIdx].dataset.nav : '';
+  navGroupLinks.forEach(link => {
+    link.classList.toggle('active', link.dataset.navGroup === activeNavGroup);
+  });
+
+  if (!isStackedModeActive()) return;
+
+  chapterPanels.forEach((panel, idx) => {
+    const inner = panel.querySelector('.chapter-inner');
+    const veil = panel.querySelector('.chapter-veil');
+    const bg = panel.querySelector('.chapter-bg');
+    const nextPanel = chapterPanels[idx + 1];
+
+    // Gentle recession of current chapter as next chapter rises over it
+    if (nextPanel && inner && veil) {
+      const nextTop = nextPanel.getBoundingClientRect().top;
+      if (nextTop < vh) {
+        const progress = Math.min(1, Math.max(0, (vh - nextTop) / vh));
+        const scale = 1 - progress * 0.032; // subtle 3.2% recession
+        const shiftY = -progress * 18;
+        inner.style.transform = `translate3d(0, ${shiftY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+        veil.style.opacity = (progress * 0.44).toFixed(3);
+      } else {
+        // Keep transform empty at rest so spreadsheet text stays 100% razor-sharp
+        inner.style.transform = '';
+        veil.style.opacity = '0';
+      }
+    }
+
+    // Subtle vertical parallax on the ambient background inside each chapter
+    if (bg) {
+      const rect = panel.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < vh) {
+        const ratio = (rect.top / vh); // ~1 entering from bottom, 0 pinned, <0 scrolled
+        const clamped = Math.max(-1, Math.min(1, ratio));
+        const bgOffset = clamped * -28; // gentle 28px parallax travel
+        bg.style.transform = `translate3d(0, ${bgOffset.toFixed(2)}px, 0)`;
+      }
+    }
+  });
+}
+
+function requestScrollUpdate() {
+  if (!scrollTicking) {
+    scrollTicking = true;
+    requestAnimationFrame(updateScrollEffects);
+  }
+}
+
+/**
+ * Smooth jump to any chapter using its non-sticky anchor marker
+ * (guarantees reliable navigation both downward and upward past sticky panels).
+ */
+function scrollToChapter(targetId) {
+  const anchorEl = document.getElementById(targetId);
+  if (!anchorEl) return;
+  const targetY = Math.max(0, anchorEl.offsetTop);
+  window.scrollTo({
+    top: targetY,
+    behavior: prefersReducedMotion.matches ? 'auto' : 'smooth'
+  });
+}
+
+/* IntersectionObserver for subtle text entrance glide */
+function setupRevealObserver() {
+  if (prefersReducedMotion.matches || typeof IntersectionObserver === 'undefined') {
+    document.querySelectorAll('.reveal-item').forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  document.documentElement.classList.add('js-motion-ready');
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
+  );
+
+  document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+}
+
+/* ============================================================================
+   9. PENGALIH BAHASA (ID | EN)
    ============================================================================ */
 function applyLanguage(lang) {
   currentLang = TRANSLATIONS[lang] ? lang : 'id';
@@ -785,7 +997,7 @@ function applyLanguage(lang) {
     }
   });
 
-  renderCaseStudies();
+  renderAllCaseStudies();
 
   if (lbState.open) {
     updateLightboxContent();
@@ -793,7 +1005,7 @@ function applyLanguage(lang) {
 }
 
 /* ============================================================================
-   9. LIGHTBOX FULLSCREEN + ZOOM, DOUBLE-CLICK & PAN (ANTI-NULL)
+   10. LIGHTBOX FULLSCREEN + ZOOM, DOUBLE-CLICK & PAN (ANTI-NULL)
    ============================================================================ */
 const lbEl = document.getElementById('lightbox');
 const lbStage = document.getElementById('lbStage');
@@ -883,12 +1095,12 @@ function stepLightbox(dir) {
   if (!cs) return;
   lbState.slideIdx = (lbState.slideIdx + dir + cs.slides.length) % cs.slides.length;
   activeSlideIndex[cs.id] = lbState.slideIdx;
-  renderCaseStudies();
+  renderSingleCaseStudy(cs.id);
   updateLightboxContent();
 }
 
 /* ============================================================================
-   10. TOAST NOTIFICATION
+   11. TOAST NOTIFICATION
    ============================================================================ */
 function showToast(title, message) {
   const toastEl = document.getElementById('toast');
@@ -907,7 +1119,7 @@ function showToast(title, message) {
 }
 
 /* ============================================================================
-   11. EVENT LISTENERS
+   12. EVENT LISTENERS
    ============================================================================ */
 function closeAllMenus(exceptWrapper = null) {
   document.querySelectorAll('.apps-menu-wrapper.open').forEach(w => {
@@ -920,6 +1132,21 @@ function closeAllMenus(exceptWrapper = null) {
 }
 
 document.addEventListener('click', e => {
+  // Smooth chapter jump (Navbar, Hero CTA, Chapter Rail, Back to Top)
+  const chapterLink = e.target.closest('.js-chapter-link');
+  if (chapterLink) {
+    const targetId = chapterLink.dataset.target;
+    if (targetId && document.getElementById(targetId)) {
+      e.preventDefault();
+      scrollToChapter(targetId);
+      const navLinksEl = document.getElementById('navLinks');
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      if (navLinksEl) navLinksEl.classList.remove('open');
+      if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+      return;
+    }
+  }
+
   // Language switcher
   const langBtn = e.target.closest('.lang-btn');
   if (langBtn) {
@@ -927,13 +1154,13 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // Slide tab click
+  // Slide tab click (only re-renders the active case study)
   const slideTab = e.target.closest('.slide-tab');
   if (slideTab) {
     const caseId = slideTab.dataset.case;
     const slideIdx = parseInt(slideTab.dataset.slide, 10);
     activeSlideIndex[caseId] = slideIdx;
-    renderCaseStudies();
+    renderSingleCaseStudy(caseId);
     return;
   }
 
@@ -945,7 +1172,7 @@ document.addEventListener('click', e => {
     const cs = CASE_STUDIES.find(c => c.id === caseId);
     if (cs) {
       activeSlideIndex[caseId] = (activeSlideIndex[caseId] + dir + cs.slides.length) % cs.slides.length;
-      renderCaseStudies();
+      renderSingleCaseStudy(caseId);
     }
     return;
   }
@@ -986,7 +1213,7 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // Open Lightbox (works for both Perbesar button and clicking image area)
+  // Open Lightbox
   const openLbBtn = e.target.closest('.js-open-lightbox');
   if (openLbBtn) {
     e.stopPropagation();
@@ -1009,15 +1236,9 @@ if (mobileMenuBtn && navLinks) {
     const isOpen = navLinks.classList.toggle('open');
     mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
   });
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      mobileMenuBtn.setAttribute('aria-expanded', 'false');
-    });
-  });
 }
 
-// Copy Email button (cleanly separated from mailto link)
+// Copy Email button
 const copyEmailBtn = document.getElementById('copyEmailBtn');
 if (copyEmailBtn) {
   copyEmailBtn.addEventListener('click', async () => {
@@ -1049,7 +1270,6 @@ if (lbZoomResetBtn) lbZoomResetBtn.addEventListener('click', () => applyLightbox
 if (lbPrevBtn) lbPrevBtn.addEventListener('click', () => stepLightbox(-1));
 if (lbNextBtn) lbNextBtn.addEventListener('click', () => stepLightbox(1));
 
-// Double-click image in lightbox to toggle Fit Screen (100%) <-> Zoom (180%)
 if (lbCanvas) {
   lbCanvas.addEventListener('dblclick', e => {
     if (e.target && e.target.id === 'lbImage') {
@@ -1058,7 +1278,6 @@ if (lbCanvas) {
   });
 }
 
-// Click backdrop to close lightbox (only when not zoomed/dragging)
 if (lbStage) {
   lbStage.addEventListener('click', e => {
     if (e.target === lbStage && lbState.zoom === 1) {
@@ -1066,7 +1285,6 @@ if (lbStage) {
     }
   });
 
-  // Drag-to-pan inside zoomed lightbox
   lbStage.addEventListener('mousedown', e => {
     if (lbState.zoom <= 1) return;
     lbState.dragging = true;
@@ -1092,7 +1310,6 @@ window.addEventListener('mouseup', () => {
   if (lbStage) lbStage.classList.remove('dragging');
 });
 
-// Keyboard shortcuts for lightbox
 document.addEventListener('keydown', e => {
   if (!lbState.open) return;
   if (e.key === 'Escape') closeLightbox();
@@ -1103,6 +1320,13 @@ document.addEventListener('keydown', e => {
   else if (e.key === '0') applyLightboxZoom(1);
 });
 
+// Scroll & resize bindings for Chapter Stacked Reveal
+window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+window.addEventListener('resize', scheduleStickyRecalc, { passive: true });
+window.addEventListener('load', updateStickyOffsets);
+
 // Init
 applySiteConfig();
 applyLanguage(currentLang);
+setupRevealObserver();
+updateStickyOffsets();
