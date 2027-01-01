@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<!-- // @author Alex & Gemini 4 Neon / Deeper Analysis, High -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wolfhardus Alexander Rabu — E-Commerce Operations & Automation Portfolio</title>
+  <meta name="description" content="Portofolio sistem otomasi E-Commerce Operations, Audit Stok Multi-Cabang, Kontrol Campaign & Margin Voucher, serta Actionable Insight Retensi Pelanggan oleh Wolfhardus Alexander Rabu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">AR</span>
+        <span class="brand-text">
+          <strong>Alexander Rabu</strong>
+          <small data-i18n="nav_role">E-Commerce Operations</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="#case-studies" data-i18n="nav_cases">Studi Kasus</a>
+        <a href="#workflow" data-i18n="nav_workflow">Otomasi Alur</a>
+        <a href="#skills" data-i18n="nav_skills">Keahlian</a>
+        <a href="#contact" data-i18n="nav_contact">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="id">ID</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="#" class="btn btn-sm btn-outline js-cv-link" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="nav_cv">Unduh CV</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container">
+        <div class="hero-layout" id="heroLayout">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="pulse-dot"></span>
+              <span data-i18n="hero_badge">E-Commerce Marketing &amp; Operations Specialist</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span data-i18n="hero_title_1">Membangun Sistem Otomasi untuk</span>
+              <span class="text-gradient" data-i18n="hero_title_2">Skala Operasional Multi-Cabang &amp; Marketplace.</span>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+              Saya Wolfhardus Alexander Rabu. Selama 4+ tahun mengelola operasional e-commerce lintas 9 cabang dan 15 toko marketplace, saya merancang sistem audit stok, kontrol harga campaign &amp; margin voucher, serta dashboard actionable insight berbasis Google Apps Script untuk memangkas kerja manual dan mencegah kebocoran margin.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#case-studies" class="btn btn-primary">
+                <span data-i18n="hero_cta_cases">Jelajahi Studi Kasus</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="#" class="btn btn-secondary js-cv-link" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span data-i18n="hero_cta_cv">Unduh CV (PDF)</span>
+              </a>
+              <a href="#contact" class="btn btn-ghost" data-i18n="hero_cta_contact">Hubungi Saya</a>
+            </div>
+          </div>
+
+          <!-- Optional Hero Photo Container (auto-enabled via SITE_CONFIG.heroPhoto in script.js) -->
+          <div class="hero-photo-wrap hidden" id="heroPhotoWrap">
+            <div class="hero-photo-card">
+              <img id="heroPhotoImg" src="" alt="Wolfhardus Alexander Rabu" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Metrics Strip -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-value">4+ <span data-i18n="metric_1_unit">Tahun</span></div>
+            <div class="metric-label" data-i18n="metric_1_label">Pengalaman E-Commerce Operations &amp; Marketing</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">9 <span data-i18n="metric_2_unit">Cabang</span></div>
+            <div class="metric-label" data-i18n="metric_2_label">Koordinasi Stok, Harga &amp; Laporan Nasional</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">15 <span data-i18n="metric_3_unit">Marketplace</span></div>
+            <div class="metric-label" data-i18n="metric_3_label">Shopee, TikTok Shop, Blibli &amp; Multi-Channel</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">100% <span data-i18n="metric_4_unit">In-House</span></div>
+            <div class="metric-label" data-i18n="metric_4_label">Sistem Otomasi Apps Script &amp; Dashboard Audit</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section class="section" id="case-studies">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="cases_eyebrow">STUDI KASUS SISTEM</span>
+          <h2 class="section-title" data-i18n="cases_title">3 Sistem Utama Operasional E-Commerce</h2>
+          <p class="section-desc" data-i18n="cases_desc">
+            Setiap tangkapan layar dilengkapi tombol menu Apps Script interaktif di bagian atas bingkai untuk mendemonstrasikan kontrol 1-klik. Klik gambar mana pun untuk membuka mode zoom layar penuh.
+          </p>
+        </div>
+
+        <!-- Interactive Hint Banner -->
+        <div class="demo-guide-bar">
+          <div class="demo-guide-item">
+            <span class="guide-icon">⚡</span>
+            <span data-i18n="guide_menu">Klik tombol menu berwarna di toolbar atas gambar untuk mencoba simulasi menu Apps Script.</span>
+          </div>
+          <div class="demo-guide-item">
+            <span class="guide-icon">🔍</span>
+            <span data-i18n="guide_zoom">Klik area gambar atau tombol Perbesar untuk membaca detail angka tabel secara penuh.</span>
+          </div>
+        </div>
+
+        <!-- Case Study Cards injected & hydrated cleanly by script.js -->
+        <div class="case-studies-stack" id="caseStudiesContainer"></div>
+      </div>
+    </section>
+
+    <!-- Case Study 4: Browser Helper Workflow Automation (Before vs After) -->
+    <section class="section section-alt" id="workflow">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="wf_eyebrow">STUDI KASUS 04 • EFISIENSI ALUR KERJA</span>
+          <h2 class="section-title" data-i18n="wf_title">Otomasi Ekstraksi Data Seller Center (Browser Helper)</h2>
+          <p class="section-desc" data-i18n="wf_desc">
+            Menghubungkan antarmuka Seller Center multi-toko langsung ke database Google Sheets melalui skrip pembantu browser, menghilangkan proses ekspor-impor CSV berulang di 9 cabang.
+          </p>
+        </div>
+
+        <div class="bva-grid">
+          <!-- BEFORE -->
+          <div class="bva-card bva-before">
+            <div class="bva-head">
+              <span class="bva-badge bva-badge-red" data-i18n="wf_before_badge">SEBELUM OTOMASI</span>
+              <h3 data-i18n="wf_before_title">Proses Manual &amp; Rentan Selisih</h3>
+            </div>
+            <ol class="bva-steps">
+              <li>
+                <strong data-i18n="wf_b1_t">Ekspor Berulang per Toko</strong>
+                <span data-i18n="wf_b1_d">Buka Seller Center satu per satu untuk 9 cabang &amp; 15 toko, unduh file Excel/CSV kampanye, voucher, dan stok secara manual.</span>
+              </li>
+              <li>
+                <strong data-i18n="wf_b2_t">Rekonsiliasi &amp; Format Manual</strong>
+                <span data-i18n="wf_b2_d">Menyamakan nama kolom berbeda antar marketplace, membersihkan baris duplikat, dan mencocokkan SKU secara manual dengan VLOOKUP.</span>
+              </li>
+              <li>
+                <strong data-i18n="wf_b3_t">Lambat Mendeteksi Kebocoran</strong>
+                <span data-i18n="wf_b3_d">Kenaikan harga master, voucher bolong, atau selisih ongkir baru ketahuan saat rekap akhir bulan setelah margin tergerus.</span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Arrow Divider -->
+          <div class="bva-arrow" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+
+          <!-- AFTER -->
+          <div class="bva-card bva-after">
+            <div class="bva-head">
+              <span class="bva-badge bva-badge-green" data-i18n="wf_after_badge">SESUDAH OTOMASI</span>
+              <h3 data-i18n="wf_after_title">Pipeline 1-Klik Terintegrasi</h3>
+            </div>
+            <ol class="bva-steps">
+              <li>
+                <strong data-i18n="wf_a1_t">Tarik Data 1-Klik di Browser</strong>
+                <span data-i18n="wf_a1_d">Skrip pembantu membaca metrik GMV resmi, status voucher aktif, dan daftar produk promo langsung dari halaman Seller Center.</span>
+              </li>
+              <li>
+                <strong data-i18n="wf_a2_t">Sinkronisasi Otomatis ke Master Sheet</strong>
+                <span data-i18n="wf_a2_d">Data masuk rapi ke tab arsip &amp; dashboard, langsung dipadankan dengan kamus SKU dan harga modal terbaru via Apps Script.</span>
+              </li>
+              <li>
+                <strong data-i18n="wf_a3_t">Peringatan Dini &amp; Aksi Cepat</strong>
+                <span data-i18n="wf_a3_d">Dashboard otomatis menyorot SKU wajib nol-kan, promo bentrok harga, hingga prioritas follow-up pelanggan siap eksekusi harian.</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Tools Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="skills_eyebrow">KOMPETENSI &amp; TOOLS</span>
+          <h2 class="section-title" data-i18n="skills_title">Keahlian Inti E-Commerce &amp; Sistem</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-icon">🏪</div>
+            <h3 data-i18n="skill_1_title">Marketplace Operations</h3>
+            <p data-i18n="skill_1_desc">Pengelolaan operasional harian lintas 9 cabang &amp; 15 toko di Shopee, TikTok Shop, dan Blibli secara terstruktur.</p>
+            <div class="tag-list">
+              <span>Multi-Branch Stock Sync</span>
+              <span>SKU Mapping</span>
+              <span>Cancellation Control</span>
+              <span>Catalog Audit</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">📊</div>
+            <h3 data-i18n="skill_2_title">Commercial &amp; Margin Governance</h3>
+            <p data-i18n="skill_2_desc">Pengawasan struktur harga campaign, evaluasi dampak voucher terhadap margin, serta audit kebocoran ongkir &amp; potongan platform.</p>
+            <div class="tag-list">
+              <span>Campaign Price Audit</span>
+              <span>Voucher Margin Radar</span>
+              <span>Shipping Loss Audit</span>
+              <span>Retention Analytics</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">⚙️</div>
+            <h3 data-i18n="skill_3_title">Automation &amp; Data Systems</h3>
+            <p data-i18n="skill_3_desc">Perancangan sistem kerja internal tanpa biaya software tambahan menggunakan ekosistem Google Workspace dan skrip browser.</p>
+            <div class="tag-list">
+              <span>Google Apps Script</span>
+              <span>Google Sheets Architecture</span>
+              <span>Microsoft Excel</span>
+              <span>Browser Helper Scripts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div class="contact-copy">
+            <span class="section-eyebrow" data-i18n="contact_eyebrow">MARI BERDISKUSI</span>
+            <h2 class="section-title" data-i18n="contact_title">Tertarik Membahas Sistem Operasional E-Commerce?</h2>
+            <p class="section-desc" data-i18n="contact_desc">
+              Terbuka untuk peluang peran E-Commerce Operations, Marketplace Specialist, atau Commercial Data Operations. Silakan hubungi melalui email atau LinkedIn, atau unduh CV lengkap saya.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a href="#" class="contact-card js-email-link">
+              <div class="contact-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="contact-card-text">
+                <small data-i18n="contact_email_label">Email</small>
+                <strong class="js-email-text">alexanderrabu27@gmail.com</strong>
+              </div>
+              <button type="button" class="copy-btn" id="copyEmailBtn" data-i18n="contact_copy">Salin</button>
+            </a>
+
+            <a href="#" class="contact-card js-linkedin-link" target="_blank" rel="noopener noreferrer">
+              <div class="contact-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </div>
+              <div class="contact-card-text">
+                <small>LinkedIn</small>
+                <strong>Wolfhardus Alexander Rabu</strong>
+              </div>
+              <span class="contact-ext">↗</span>
+            </a>
+
+            <a href="#" class="contact-card contact-card-accent js-cv-link" target="_blank" rel="noopener noreferrer">
+              <div class="contact-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </div>
+              <div class="contact-card-text">
+                <small data-i18n="contact_cv_label">Curriculum Vitae</small>
+                <strong data-i18n="contact_cv_action">Unduh CV Terbaru (PDF)</strong>
+              </div>
+              <span class="contact-ext">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-note" data-i18n="footer_disclaimer">
+        Catatan Privasi: Seluruh nama toko, kode cabang, nama produk, nomor pesanan, nominal omset, dan identitas pelanggan pada tangkapan layar merupakan data simulasi (dummy) yang disanitasi demi menjaga kerahasiaan data perusahaan.
+      </p>
+      <p class="footer-copy">
+        &copy; <span id="footerYear">2027</span> Wolfhardus Alexander Rabu.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Lightbox Modal with Zoom & Pan -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="lightbox-topbar">
+      <div class="lightbox-meta">
+        <span class="lightbox-badge" id="lbCaseBadge"></span>
+        <strong id="lbTitle"></strong>
+      </div>
+      <div class="lightbox-controls">
+        <button type="button" class="lb-btn" id="lbZoomOut" title="Zoom Out (-)">−</button>
+        <span class="lb-zoom-level" id="lbZoomLevel">100%</span>
+        <button type="button" class="lb-btn" id="lbZoomIn" title="Zoom In (+)">+</button>
+        <button type="button" class="lb-btn lb-btn-text" id="lbZoomReset" data-i18n="lb_reset">Pas Layar</button>
+        <button type="button" class="lb-btn lb-btn-close" id="lbClose" aria-label="Close">✕</button>
+      </div>
+    </div>
+
+    <div class="lightbox-stage" id="lbStage">
+      <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous Slide">‹</button>
+      <div class="lightbox-canvas" id="lbCanvas">
+        <img id="lbImage" src="" alt="" draggable="false" />
+      </div>
+      <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next Slide">›</button>
+    </div>
+
+    <div class="lightbox-bottombar">
+      <p id="lbCaption"></p>
+      <span class="lb-hint" data-i18n="lb_hint">Gunakan + / − untuk zoom, geser gambar saat diperbesar, atau tekan Esc untuk menutup.</span>
+    </div>
+  </div>
+
+  <!-- Toast Notification (for Interactive Apps Script Menu & Copy Email) -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="toast-dot"></div>
+    <div class="toast-body">
+      <strong id="toastTitle"></strong>
+      <span id="toastMessage"></span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
