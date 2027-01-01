@@ -1,6 +1,6 @@
 /**
  * Portfolio Interaktif — Wolfhardus Alexander Rabu (E-Commerce Specialist)
- * Chapter-by-Chapter Stacked Reveal + Parallax Halus (60fps),
+ * Chapter-by-Chapter Stacked Reveal + Multi-Layer Parallax (Dramatis & Halus),
  * pengalih bahasa (ID | EN), menu Apps Script interaktif, dan lightbox zoom.
  *
  * // @author Alex & Gemini 4 Neon / Deeper Analysis, High
@@ -17,7 +17,12 @@ const SITE_CONFIG = {
   // Kosongkan ('') untuk mode Hero tipografi minimalis tanpa foto.
   // Jika nanti ingin menampilkan foto profil, unggah foto ke folder assets/
   // lalu isi nama filenya di sini, contoh: 'foto-profil.jpg'
-  heroPhoto: ''
+  heroPhoto: '',
+  // Pilih intensitas efek scroll bawaan:
+  // 'dramatic' = Transisi sinematik 3-lapis parallax, sudut tirai melengkung, ruang bernapas antar bab
+  // 'subtle'   = Halus & profesional (parallax ringan, tanpa blur, tanpa jarak runway)
+  // Tip uji banding: buka URL + ?mode=halus atau ?mode=dramatis di tab sebelah!
+  motionMode: 'dramatic'
 };
 
 /* ============================================================================
@@ -557,12 +562,50 @@ const CASE_STUDIES = [
 ];
 
 /* ============================================================================
-   5. STATE & HELPERS
+   5. STATE, DETEKSI MODE (DRAMATIS vs HALUS) & HELPERS
    ============================================================================ */
 let currentLang = localStorage.getItem('portfolio_lang') || 'id';
 if (!TRANSLATIONS[currentLang]) currentLang = 'id';
 
+function resolveMotionMode() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const paramMode = (params.get('mode') || '').toLowerCase();
+    if (paramMode === 'halus' || paramMode === 'subtle') return 'subtle';
+    if (paramMode === 'dramatis' || paramMode === 'dramatic') return 'dramatic';
+  } catch (_) {}
+  return SITE_CONFIG.motionMode === 'subtle' ? 'subtle' : 'dramatic';
+}
+
+const ACTIVE_MOTION_MODE = resolveMotionMode();
+document.body.classList.toggle('mode-dramatic', ACTIVE_MOTION_MODE === 'dramatic');
+document.body.classList.toggle('mode-subtle', ACTIVE_MOTION_MODE === 'subtle');
+
+const MOTION_PRESETS = {
+  subtle: {
+    recedeScale: 0.032,
+    recedeShiftY: 18,
+    recedeBlur: 0,
+    veilMax: 0.44,
+    bgParallax: 28,
+    midParallax: 0,
+    frontParallax: 0,
+    curtainRadiusMax: 0
+  },
+  dramatic: {
+    recedeScale: 0.10,
+    recedeShiftY: 44,
+    recedeBlur: 3.0,
+    veilMax: 0.78,
+    bgParallax: 95,
+    midParallax: 34,
+    frontParallax: 66,
+    curtainRadiusMax: 28
+  }
+};
+
 const activeSlideIndex = {};
+const revealedCaseIds = new Set();
 CASE_STUDIES.forEach(c => { activeSlideIndex[c.id] = 0; });
 
 let lbState = {
@@ -578,6 +621,7 @@ let lbState = {
 };
 
 let toastTimer = null;
+let revealObserver = null;
 
 function assetPath(filename) {
   return `${SITE_CONFIG.assetsFolder}/${encodeURIComponent(filename)}`;
@@ -691,7 +735,7 @@ function buildMenuDropdownHTML(menuKey) {
   `;
 }
 
-function buildCaseStudyHTML(cs) {
+function buildCaseStudyHTML(cs, skipRevealAnim) {
   const copy = currentLang === 'en' ? cs.en_copy : cs.id_copy;
   const idx = activeSlideIndex[cs.id] || 0;
   const slide = cs.slides[idx];
@@ -704,9 +748,11 @@ function buildCaseStudyHTML(cs) {
     return `<button type="button" class="slide-tab ${sIdx === idx ? 'active' : ''}" data-case="${cs.id}" data-slide="${sIdx}">${escapeHtml(label)}</button>`;
   }).join('');
 
+  const visClass = skipRevealAnim ? ' is-visible' : '';
+
   return `
     <article class="case-entry" data-case-card="${cs.id}">
-      <div class="case-header-grid">
+      <div class="case-header-grid parallax-layer reveal-item reveal-delay-2${visClass}" data-parallax="mid">
         <div class="case-aside-col">
           <div class="case-index-line">
             <span class="case-idx-num">${escapeHtml(cs.indexNum)}</span>
@@ -740,7 +786,7 @@ function buildCaseStudyHTML(cs) {
         </div>
       </div>
 
-      <div class="case-viewer">
+      <div class="case-viewer parallax-layer reveal-item reveal-delay-3${visClass}" data-parallax="front">
         <div class="viewer-top-strip">
           <div class="slide-tabs" role="tablist">${tabsHTML}</div>
           <div class="slide-arrows">
@@ -781,11 +827,19 @@ function buildCaseStudyHTML(cs) {
   `;
 }
 
-function renderSingleCaseStudy(caseId) {
+function renderSingleCaseStudy(caseId, forceVisible = false) {
   const cs = CASE_STUDIES.find(c => c.id === caseId);
   const mount = document.getElementById(`mount-${caseId}`);
   if (!cs || !mount) return;
-  mount.innerHTML = buildCaseStudyHTML(cs);
+
+  const alreadyRevealed = forceVisible || revealedCaseIds.has(caseId);
+  mount.innerHTML = buildCaseStudyHTML(cs, alreadyRevealed);
+
+  if (!alreadyRevealed && revealObserver) {
+    mount.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
+  } else if (alreadyRevealed) {
+    revealedCaseIds.add(caseId);
+  }
 
   const img = mount.querySelector('.sheet-stage img');
   if (img) {
@@ -794,12 +848,12 @@ function renderSingleCaseStudy(caseId) {
   scheduleStickyRecalc();
 }
 
-function renderAllCaseStudies() {
-  CASE_STUDIES.forEach(cs => renderSingleCaseStudy(cs.id));
+function renderAllCaseStudies(forceVisible = false) {
+  CASE_STUDIES.forEach(cs => renderSingleCaseStudy(cs.id, forceVisible));
 }
 
 /* ============================================================================
-   8. MESIN CHAPTER STACKED REVEAL & PARALLAX HALUS (60FPS)
+   8. MESIN CHAPTER STACKED REVEAL + 3-LAYER PARALLAX (60FPS)
    ============================================================================ */
 const chapterPanels = Array.from(document.querySelectorAll('.chapter-panel'));
 const railItems = Array.from(document.querySelectorAll('.rail-item'));
@@ -815,24 +869,34 @@ function isStackedModeActive() {
   return window.innerWidth > 900 && !prefersReducedMotion.matches;
 }
 
+function resetPanelEffects(panel) {
+  panel.style.top = '';
+  panel.style.borderTopLeftRadius = '';
+  panel.style.borderTopRightRadius = '';
+  const inner = panel.querySelector('.chapter-inner');
+  const veil = panel.querySelector('.chapter-veil');
+  const bg = panel.querySelector('.chapter-bg');
+  if (inner) {
+    inner.style.transform = '';
+    inner.style.filter = '';
+  }
+  if (veil) veil.style.opacity = '0';
+  if (bg) bg.style.transform = '';
+  panel.querySelectorAll('.parallax-layer').forEach(layer => {
+    layer.style.transform = '';
+  });
+}
+
 /**
  * Smart Sticky Offset:
- * - Jika tinggi bab <= tinggi layar: menempel di top: 0px.
- * - Jika tinggi bab > tinggi layar (misal Studi Kasus dengan tabel besar):
+ * - Tinggi bab <= tinggi layar: menempel di top: 0px.
+ * - Tinggi bab > tinggi layar (misal Studi Kasus dengan tabel besar):
  *   menempel di (vh - panelHeight) sehingga pengguna bisa membaca sampai
- *   bagian bawah tabel sebelum bab berikutnya naik menimpa.
+ *   ujung bawah tabel sebelum bab berikutnya naik menimpa.
  */
 function updateStickyOffsets() {
   if (!isStackedModeActive()) {
-    chapterPanels.forEach(panel => {
-      panel.style.top = '';
-      const inner = panel.querySelector('.chapter-inner');
-      const veil = panel.querySelector('.chapter-veil');
-      const bg = panel.querySelector('.chapter-bg');
-      if (inner) inner.style.transform = '';
-      if (veil) veil.style.opacity = '0';
-      if (bg) bg.style.transform = '';
-    });
+    chapterPanels.forEach(resetPanelEffects);
     return;
   }
 
@@ -854,18 +918,22 @@ function scheduleStickyRecalc() {
 }
 
 /**
- * Menghitung efek Halus & Profesional pada setiap frame scroll:
- * 1. Progress bar tipis di bawah navbar.
- * 2. Bab yang mulai ditutup oleh bab berikutnya mundur tipis (scale 1 -> 0.968)
- *    dan meredup lembut (veil 0 -> 0.42). Saat aktif dibaca, transform = '' (100% tajam).
- * 3. Latar bg-ambient.jpg di setiap bab bergeser parallax lembut.
- * 4. Menyalakan indikator bab aktif di Chapter Rail & Navbar.
+ * Mesin Efek Scroll 60fps:
+ * - Preset 'dramatic':
+ *     1) 3-layer parallax (bg ±95px, mid +34px->0, front +66px->0 saat tirai naik)
+ *     2) Bab yang mulai tertutup mundur jauh (scale 0.90), veil 0.78, depth blur 3px
+ *     3) Sudut atas bab baru melengkung 28px lalu melurus mulus ke 0px saat terkunci
+ * - Preset 'subtle' (?mode=halus):
+ *     1) Parallax ringan pada bg (±28px)
+ *     2) Bab tertinggal mundur tipis (scale 0.968), veil 0.44, tanpa blur
+ * - Di kedua mode, ketika bab aktif & diam dibaca, transform & filter = '' (100% tajam).
  */
 function updateScrollEffects() {
   scrollTicking = false;
   const scrollY = window.scrollY;
   const vh = window.innerHeight;
   const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+  const preset = MOTION_PRESETS[ACTIVE_MOTION_MODE] || MOTION_PRESETS.dramatic;
 
   if (scrollProgressBar) {
     const pct = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100));
@@ -876,7 +944,7 @@ function updateScrollEffects() {
     scrollCue.classList.toggle('is-hidden', scrollY > 70);
   }
 
-  // Determine active chapter from non-sticky anchors
+  // Active chapter indicator from non-sticky anchors
   let activeIdx = 0;
   const probeY = scrollY + vh * 0.35;
   chapterPanels.forEach((panel, idx) => {
@@ -904,31 +972,68 @@ function updateScrollEffects() {
     const veil = panel.querySelector('.chapter-veil');
     const bg = panel.querySelector('.chapter-bg');
     const nextPanel = chapterPanels[idx + 1];
+    const rect = panel.getBoundingClientRect();
 
-    // Gentle recession of current chapter as next chapter rises over it
+    // 1. Dynamic curved curtain corners on incoming chapters (dramatic mode)
+    if (idx > 0 && preset.curtainRadiusMax > 0) {
+      if (rect.top > 2 && rect.top < vh) {
+        const enterRatio = Math.min(1, Math.max(0, rect.top / vh));
+        const radius = Math.round(enterRatio * preset.curtainRadiusMax);
+        panel.style.borderTopLeftRadius = `${radius}px`;
+        panel.style.borderTopRightRadius = `${radius}px`;
+      } else {
+        panel.style.borderTopLeftRadius = '';
+        panel.style.borderTopRightRadius = '';
+      }
+    }
+
+    // 2. Receding depth effect on current chapter as next chapter slides over
     if (nextPanel && inner && veil) {
       const nextTop = nextPanel.getBoundingClientRect().top;
       if (nextTop < vh) {
         const progress = Math.min(1, Math.max(0, (vh - nextTop) / vh));
-        const scale = 1 - progress * 0.032; // subtle 3.2% recession
-        const shiftY = -progress * 18;
+        const eased = progress * progress * (3 - 2 * progress); // smoothstep
+        const scale = 1 - eased * preset.recedeScale;
+        const shiftY = -eased * preset.recedeShiftY;
         inner.style.transform = `translate3d(0, ${shiftY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-        veil.style.opacity = (progress * 0.44).toFixed(3);
+        veil.style.opacity = (eased * preset.veilMax).toFixed(3);
+
+        if (preset.recedeBlur > 0 && eased > 0.03) {
+          inner.style.filter = `blur(${(eased * preset.recedeBlur).toFixed(2)}px)`;
+        } else {
+          inner.style.filter = '';
+        }
       } else {
-        // Keep transform empty at rest so spreadsheet text stays 100% razor-sharp
         inner.style.transform = '';
+        inner.style.filter = '';
         veil.style.opacity = '0';
       }
     }
 
-    // Subtle vertical parallax on the ambient background inside each chapter
-    if (bg) {
-      const rect = panel.getBoundingClientRect();
-      if (rect.bottom > 0 && rect.top < vh) {
-        const ratio = (rect.top / vh); // ~1 entering from bottom, 0 pinned, <0 scrolled
-        const clamped = Math.max(-1, Math.min(1, ratio));
-        const bgOffset = clamped * -28; // gentle 28px parallax travel
+    // 3. Multi-layer parallax (bg slow, mid medium, front fast — all settle to 0 when pinned)
+    if (rect.bottom > 0 && rect.top < vh) {
+      const ratio = rect.top / vh; // 1 = entering at bottom, 0 = pinned at top, <0 = scrolling tall content
+      const clamped = Math.max(-1, Math.min(1, ratio));
+
+      if (bg) {
+        const bgOffset = clamped * -preset.bgParallax;
         bg.style.transform = `translate3d(0, ${bgOffset.toFixed(2)}px, 0)`;
+      }
+
+      if (preset.midParallax > 0 || preset.frontParallax > 0) {
+        // Incoming parallax only while panel top is above 0 (entering); settles to crisp 0 once pinned
+        const enterProgress = rect.top > 1 ? Math.min(1, rect.top / vh) : 0;
+        const layers = panel.querySelectorAll('.parallax-layer');
+        layers.forEach(layer => {
+          if (enterProgress > 0.005) {
+            const kind = layer.dataset.parallax;
+            const travel = kind === 'front' ? preset.frontParallax : preset.midParallax;
+            const offsetY = enterProgress * travel;
+            layer.style.transform = `translate3d(0, ${offsetY.toFixed(2)}px, 0)`;
+          } else {
+            layer.style.transform = '';
+          }
+        });
       }
     }
   });
@@ -943,7 +1048,7 @@ function requestScrollUpdate() {
 
 /**
  * Smooth jump to any chapter using its non-sticky anchor marker
- * (guarantees reliable navigation both downward and upward past sticky panels).
+ * (reliable both downward and upward past sticky panels & runways).
  */
 function scrollToChapter(targetId) {
   const anchorEl = document.getElementById(targetId);
@@ -955,27 +1060,32 @@ function scrollToChapter(targetId) {
   });
 }
 
-/* IntersectionObserver for subtle text entrance glide */
+/* IntersectionObserver for staggered entrance glide */
 function setupRevealObserver() {
   if (prefersReducedMotion.matches || typeof IntersectionObserver === 'undefined') {
     document.querySelectorAll('.reveal-item').forEach(el => el.classList.add('is-visible'));
+    CASE_STUDIES.forEach(c => revealedCaseIds.add(c.id));
     return;
   }
 
   document.documentElement.classList.add('js-motion-ready');
-  const observer = new IntersectionObserver(
+  revealObserver = new IntersectionObserver(
     entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
+          const caseCard = entry.target.closest('[data-case-card]');
+          if (caseCard) {
+            revealedCaseIds.add(caseCard.dataset.caseCard);
+          }
+          revealObserver.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
+    { threshold: 0.06, rootMargin: '0px 0px -3% 0px' }
   );
 
-  document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+  document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
 }
 
 /* ============================================================================
@@ -997,7 +1107,7 @@ function applyLanguage(lang) {
     }
   });
 
-  renderAllCaseStudies();
+  renderAllCaseStudies(false);
 
   if (lbState.open) {
     updateLightboxContent();
@@ -1095,7 +1205,7 @@ function stepLightbox(dir) {
   if (!cs) return;
   lbState.slideIdx = (lbState.slideIdx + dir + cs.slides.length) % cs.slides.length;
   activeSlideIndex[cs.id] = lbState.slideIdx;
-  renderSingleCaseStudy(cs.id);
+  renderSingleCaseStudy(cs.id, true);
   updateLightboxContent();
 }
 
@@ -1132,7 +1242,7 @@ function closeAllMenus(exceptWrapper = null) {
 }
 
 document.addEventListener('click', e => {
-  // Smooth chapter jump (Navbar, Hero CTA, Chapter Rail, Back to Top)
+  // Smooth chapter jump
   const chapterLink = e.target.closest('.js-chapter-link');
   if (chapterLink) {
     const targetId = chapterLink.dataset.target;
@@ -1154,13 +1264,13 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // Slide tab click (only re-renders the active case study)
+  // Slide tab click (instant switch without re-animating chapter)
   const slideTab = e.target.closest('.slide-tab');
   if (slideTab) {
     const caseId = slideTab.dataset.case;
     const slideIdx = parseInt(slideTab.dataset.slide, 10);
     activeSlideIndex[caseId] = slideIdx;
-    renderSingleCaseStudy(caseId);
+    renderSingleCaseStudy(caseId, true);
     return;
   }
 
@@ -1172,7 +1282,7 @@ document.addEventListener('click', e => {
     const cs = CASE_STUDIES.find(c => c.id === caseId);
     if (cs) {
       activeSlideIndex[caseId] = (activeSlideIndex[caseId] + dir + cs.slides.length) % cs.slides.length;
-      renderSingleCaseStudy(caseId);
+      renderSingleCaseStudy(caseId, true);
     }
     return;
   }
@@ -1320,13 +1430,13 @@ document.addEventListener('keydown', e => {
   else if (e.key === '0') applyLightboxZoom(1);
 });
 
-// Scroll & resize bindings for Chapter Stacked Reveal
+// Scroll & resize bindings for Chapter Stacked Reveal & Multi-Layer Parallax
 window.addEventListener('scroll', requestScrollUpdate, { passive: true });
 window.addEventListener('resize', scheduleStickyRecalc, { passive: true });
 window.addEventListener('load', updateStickyOffsets);
 
-// Init
+// Init (setupRevealObserver first so dynamically mounted case studies register smoothly)
 applySiteConfig();
-applyLanguage(currentLang);
 setupRevealObserver();
+applyLanguage(currentLang);
 updateStickyOffsets();
